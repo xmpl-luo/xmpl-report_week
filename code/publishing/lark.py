@@ -1,7 +1,5 @@
 """Lark Wiki and webhook are separate, opt-in operations."""
-import base64
 import hashlib
-import hmac
 import os
 import re
 import time
@@ -84,37 +82,6 @@ class Lark:
 
 
 def send_webhook(path):
-    url = os.getenv("LARK_WEBHOOK_URL")
-    if not url:
-        raise ValueError("未配置 LARK_WEBHOOK_URL")
-    markdown = path.read_text(encoding="utf-8")
-    digest = hashlib.sha256(markdown.encode()).hexdigest()
-    state_path = RUNTIME / "publishing" / (path.stem + ".webhook.json")
-    state = read_json(state_path, {"sent":0, "digest":digest})
-    if state["digest"] != digest or state.get("pending"):
-        raise RuntimeError("内容变化或上次发送结果不确定，请核对群消息后处理状态文件")
-    # Send complete Markdown as multiple cards, not merely a title or a local path.
-    chunks, current = [], ""
-    for line in markdown.splitlines(keepends=True):
-        if len((current + line).encode("utf-8")) > 12000 and current:
-            chunks.append(current)
-            current = ""
-        current += line
-    if current:
-        chunks.append(current)
-    for index in range(state["sent"], len(chunks)):
-        payload = {"msg_type":"interactive", "card":{
-            "header":{"title":{"tag":"plain_text", "content":f"{path.stem} ({index+1}/{len(chunks)})"}},
-            "elements":[{"tag":"div", "text":{"tag":"lark_md", "content":chunks[index]}}]}}
-        secret = os.getenv("LARK_WEBHOOK_SECRET")
-        if secret:
-            timestamp = str(int(time.time()))
-            payload.update(timestamp=timestamp, sign=base64.b64encode(hmac.new(f"{timestamp}\n{secret}".encode(), b"", hashlib.sha256).digest()).decode())
-        state["pending"] = index + 1
-        write_json(state_path, state)
-        checked(api(url, method="POST", data=payload))
-        state.update(sent=index+1, pending=None)
-        write_json(state_path, state)
-        time.sleep(1)
-    return state
-
+    """Compatibility entry point; group bot implementation lives in webhook.py."""
+    from publishing.webhook import send_webhook as send
+    return send(path)

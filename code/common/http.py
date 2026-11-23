@@ -27,7 +27,18 @@ def request(url, *, method="GET", data=None, headers=None, retries=2, timeout=40
                 return raw.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
         except HTTPError as error:
             if error.code not in (429, 500, 502, 503, 504) or attempt + 1 == attempts:
-                raise FetchError(f"HTTP {error.code} ({urlsplit(url).hostname})") from None
+                # Keep only numeric API diagnostics; never echo response messages.
+                api_code = None
+                try:
+                    payload = json.loads(error.read(8192))
+                    if isinstance(payload, dict) and isinstance(payload.get('code'), int):
+                        api_code = payload['code']
+                except (ValueError, OSError):
+                    pass
+                detail = f"；API错误码：{api_code}" if api_code is not None else ""
+                if api_code == 99991672:
+                    detail += "（应用缺少接口所需权限）"
+                raise FetchError(f"HTTP {error.code} ({urlsplit(url).hostname}){detail}") from None
         except (URLError, TimeoutError, OSError):
             if attempt + 1 == attempts:
                 raise FetchError(f"网络请求失败 ({urlsplit(url).hostname})") from None

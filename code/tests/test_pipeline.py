@@ -90,7 +90,10 @@ class PipelineTests(unittest.TestCase):
         for start,end in periods('20260830','20260926'):
             selected = [e for e in curated['entries'] if start <= parse_date(e['published']) <= end]
             report = ROOT/'report_add/week'/f'{title_for(start,end)}.md'
-            self.assertEqual(report.read_text(encoding='utf-8'),render(start,end,selected,curated['coverage']) if selected == sorted(selected,key=lambda e:(e['published'],e['url'])) else render(start,end,sorted(selected,key=lambda e:(e['published'],e['url'])),curated['coverage']))
+            generated = render(start,end,sorted(selected,key=lambda e:(e['published'],e['url'])),curated['coverage'])
+            # Older published briefs predate the automatic source-summary footer.
+            self.assertEqual(report.read_text(encoding='utf-8').split('\n## 来源统计\n')[0].rstrip(),
+                             generated.split('\n## 来源统计\n')[0].rstrip())
         # Network snapshots are intentionally excluded from Git. If present,
         # verify summaries against the actually fetched publication metadata.
         evidence = {}

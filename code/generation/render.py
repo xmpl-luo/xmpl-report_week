@@ -1,11 +1,25 @@
+from collections import Counter
+
 from .summarizer import CATEGORIES, validate
 from common.periods import title_for
+
+SOURCE_ORDER = (
+    "GameRefinery", "Deconstructor of Fun", "Sensor Tower", "Game Developer",
+    "Naavik", "Substack", "Fandom",
+)
+
+
+def source_website(source):
+    # Publications/Wikis on the same configured website share one statistics row.
+    name = source.split(" · ", 1)[0].strip()
+    return "Fandom" if name == "Fandom / Game Wiki" else name
 
 
 def render(start, end, entries, coverage):
     title = title_for(start, end)
     lines = [f"# {title}", "", f"统计区间：{start:%Y%m%d}-{end:%Y%m%d}", ""]
     count = 0
+    source_counts = Counter()
     for category in CATEGORIES:
         selected = [e for e in entries if e["category"] == category]
         if not selected:
@@ -14,6 +28,7 @@ def render(start, end, entries, coverage):
         for entry in selected:
             validate(entry)
             count += 1
+            source_counts[source_website(entry["source"])] += 1
             clean = lambda text: " ".join(text.splitlines()).strip()
             lines += [f"### {count}、{clean(entry['title'])}", ""]
             lines += [f"{i}. {clean(point)}\n" for i, point in enumerate(entry["points"], 1)]
@@ -27,5 +42,9 @@ def render(start, end, entries, coverage):
                 lines += [f"关联原文：{entry['original_url']}", ""]
     if not count:
         raise ValueError("没有可核实条目，拒绝生成空白简报")
+    lines += ["## 来源统计", "", "| 来源网站 | 信息条数 |", "| --- | :--- |"]
+    sources = [*SOURCE_ORDER, *sorted(set(source_counts) - set(SOURCE_ORDER))]
+    lines += [f"| {source} | {source_counts[source]} |" for source in sources]
+    lines += [f"| **合计** | **{count}** |", ""]
     return "\n".join(lines)
 

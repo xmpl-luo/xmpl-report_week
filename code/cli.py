@@ -16,7 +16,7 @@ from generation.summarizer import summarize, validate
 def main(argv=None):
     load_env()
     parser = argparse.ArgumentParser(description="游戏产品设计周报：采集、生成、云文档及推送独立运行")
-    parser.add_argument("action", choices=["doctor", "collect", "generate", "run", "sync-wiki", "push-bot"])
+    parser.add_argument("action", choices=["doctor", "collect", "generate", "run", "sync-wiki", "sync-themes", "push-bot", "serve-bot"])
     parser.add_argument("--start", help="YYYYMMDD，默认上一周周一")
     parser.add_argument("--end", help="YYYYMMDD，默认上一周周日")
     parser.add_argument("--sources", help="逗号分隔来源ID")
@@ -24,15 +24,40 @@ def main(argv=None):
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--curated", type=Path, help="人工核实摘要JSON文件")
     parser.add_argument("--file", type=Path, help="需要同步或发送的Markdown文件")
+    parser.add_argument("--dry-run", action="store_true", help="仅预览机器人消息，不联网发送")
+    parser.add_argument("--keyword", help="单聊机器人离线测试关键词，与 --dry-run 一起使用")
+    parser.add_argument("--local-only", action="store_true", help="生成周报和主题HTML，跳过云端主题同步")
     args = parser.parse_args(argv)
+    if args.dry_run and args.action not in ("push-bot", "serve-bot", "sync-themes"):
+        parser.error("--dry-run 仅适用于 push-bot、serve-bot 或 sync-themes")
+    if args.action == "sync-themes":
+        from publishing.themes import prepare, sync
+        plans = prepare()
+        result = ([{k: p[k] for k in ("category", "count", "token")} for p in plans]
+                  if args.dry_run else sync(plans))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+    if args.action == "serve-bot":
+        if args.dry_run:
+            from interactions.keywords import resolve_keyword
+            path, message = resolve_keyword(args.keyword or "最新简报")
+            print(json.dumps({"attachment": str(path) if path else None, "reply": message}, ensure_ascii=False, indent=2))
+        else:
+            from interactions.lark_bot import run
+            run()
+        return
     if args.action == "doctor":
         print(json.dumps({"project": str(ROOT), "python":sys.version.split()[0], "configuration":{
             key: "已配置（********）" if os.getenv(key) else "未配置" for key in (
-                "OPENAI_API_KEY", "OPENAI_MODEL", "LARK_APP_ID", "LARK_APP_SECRET", "LARK_WEBHOOK_URL")}}, ensure_ascii=False, indent=2))
+                "OPENAI_API_KEY", "OPENAI_MODEL", "LARK_APP_ID", "LARK_APP_SECRET", "LARK_WEBHOOK_URL", "LARK_WEBHOOK_SECRET")}}, ensure_ascii=False, indent=2))
         return
     if args.action in ("sync-wiki", "push-bot"):
         if not args.file or not args.file.is_file():
             parser.error("需要 --file 指向已生成的Markdown文件")
+        if args.action == "push-bot" and args.dry_run:
+            from publishing.webhook import build_cards
+            print(json.dumps(build_cards(args.file), ensure_ascii=False, indent=2))
+            return
         from publishing.lark import Lark, send_webhook
         if args.action == "sync-wiki":
             result = Lark().sync(args.file)
@@ -103,6 +128,14 @@ def main(argv=None):
         temporary.write_text(text, encoding="utf-8")
         temporary.replace(path)
         print(f"已生成：{path}")
+    from publishing.themes import prepare, sync
+    plans = prepare()
+    print("主题索引已更新：report_add/themes（标题、链接、来源、五列统计表）")
+    if not args.local_only and os.getenv("LARK_SYNC_THEMES", "1").lower() not in ("0", "false", "no"):
+        try:
+            print(json.dumps(sync(plans), ensure_ascii=False, indent=2))
+        except (ValueError, RuntimeError, OSError) as error:
+            raise RuntimeError(f"本地简报已保存，但云端主题同步未完成：{error}；修复后执行 sync-themes 重试") from None
 
 
 if __name__ == "__main__":

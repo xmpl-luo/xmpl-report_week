@@ -1,0 +1,133 @@
+{
+  "period": {"start": "2026-11-16", "end": "2026-11-22"},
+  "review_method": "逐站检查公开RSS、文章目录和原文；Naavik与Fandom使用用户已登录的Edge读取正文。日期按首次发布或Wiki实质修订核实，摘要人工编写。",
+  "coverage": [
+    "检查全部7类来源；本期收录10条，未检出符合条件的来源仍在统计表保留0。检索结果不等于网站全量覆盖。",
+    "GameRefinery公开RSS最新文章为2026-11-12，无本区间候选；DoF目录本区间候选Artists & Two Deaths Killed Western Game Development, but We Can Save It归类Business，不符合仅Game Mechanic的范围，因此排除。",
+    "Sensor Tower收录11月19日发表的10月出海手游研究，报告月份与文章发布时间分别处理；下载量与内购收入属于其估算口径。",
+    "Game Developer核实4篇正文或节目介绍；Control Resonant只概括节目公开介绍，未声称取得音频全文。排除纯销售、裁员、人事、奖项及以劳资立场为主的消息。",
+    "Naavik在Edge读取11月16日Discord与11月20日Candy Crush全文，单独统计，不在Substack重复收录。",
+    "Substack检查Pam Walls、Majestic Accessibility、Old Man Gaming及GameDev India通讯；收录Pam Walls的单人桌游设计文章，排除区间外、非游戏旅行内容。",
+    "Fandom在Edge确认已登录，读取Genshin Impact Wiki目录与两篇规则正文。奇策竞驰Page information显示首次创建于2026-11-19 13:39；碎块活动首次创建于10月24日，故仅以11月22日实质新增关卡机制的修订纳入，历史记录明确add stage features、增加14836字节，固定版本oldid=2212233。没有将活动开始日期当成网页发布日期。"
+  ],
+  "entries": [
+    {
+      "title": "《Candy Crush Saga》的三项调整：核心操作、活动节奏与金币循环",
+      "category": "游戏机制与产品设计",
+      "source": "Naavik",
+      "published": "2026-11-20",
+      "url": "https://naavik.substack.com/p/how-royal-match-is-changing-candy",
+      "points": [
+        "文章梳理游戏自2026年6月逐步推出的特殊糖果点击或滑动激活功能：降低操作门槛、加快消除反馈，同时也引发老玩家对误触、策略性减弱及既有关卡难度平衡的担忧。",
+        "活动体系已扩展为相册、限时竞赛与小游戏并行。作者指出，回流理由增加的同时，强制弹窗、过渡动画消耗限时增益以及奖励分散，会增加连续闯关的阻力。",
+        "金条通过活动奖励更频繁地进入获取与消耗循环，为续步和道具提供支撑。作者强调这是多年经济系统演进；《Royal Match》改变了玩家的体验预期，但不能把所有变化简单归结为模仿。"
+      ]
+    },
+    {
+      "title": "七圣召唤“奇策竞驰”：现场选角与随机行动牌改变构筑条件",
+      "category": "游戏机制与产品设计",
+      "source": "Fandom · Genshin Impact Wiki",
+      "published": "2026-11-19",
+      "evidence_kind": "wiki_article",
+      "url": "https://genshin-impact.fandom.com/wiki/Heated_Battle_Mode/2026-11-21",
+      "points": [
+        "本期热斗模式于11月21日开启，角色牌需要现场选择，行动牌随机生成。双方按照1张、2张、2张、1张的顺序轮流选角，选牌前可查看预设牌组与卡牌。",
+        "投掷阶段提供4个万能骰及4个不同的随机元素骰；每回合首张行动牌少消耗2个元素骰，角色切换始终视为快速行动。规则同时调整资源供给、出牌成本和行动节奏。",
+        "奖励按完成1、2、3场对局分档，每档获得1000幸运牌币；参与门槛与奖励目标分别设置，条目未要求通过连胜才能领取这些奖励。"
+      ]
+    },
+    {
+      "title": "《原神》碎块活动：用破坏、成长与动力补充形成连续操作循环",
+      "category": "游戏机制与产品设计",
+      "source": "Fandom · Genshin Impact Wiki",
+      "published": "2026-11-22",
+      "evidence_kind": "wiki_revision",
+      "url": "https://genshin-impact.fandom.com/wiki/Stress_Block_Smashing_Project?oldid=2212233",
+      "points": [
+        "11月22日新增的关卡机制资料整理了Diggytron的普通攻击、冲刺和旋转清扫。方块有三档硬度，破坏方块会提升挖掘能力，玩家需要从较软目标逐步推进。",
+        "动力随时间下降，击碎方块可补充动力；动力满时进入技能无冷却状态。隐藏的低硬度高分方块、持续强化和神秘方块，为路径选择增加收益与风险变化。",
+        "炸弹可范围清理方块，但角色被爆炸波及会损失动力；另有无法破坏的障碍块。活动共5关，前5天逐日解锁，并按得分门槛发放奖励。"
+      ]
+    },
+    {
+      "title": "单人桌游设计心得：减少规则例外，让输赢目标更明确",
+      "category": "游戏机制与产品设计",
+      "source": "Substack · Pam Walls Game Design",
+      "published": "2026-11-18",
+      "url": "https://pamwallsgamedesign.substack.com/p/5-things-i-have-learned-as-a-designer",
+      "points": [
+        "Pam Walls结合单人桌游体验指出：单人变体若有过多与多人模式不同的例外，会迫使玩家反复查阅规则。她更偏好尽量保留原有流程，并将单人规则集中在一页供随手查阅。",
+        "她倾向于有明确胜负条件或回合期限的设计，而非结束后只对照分数表评级；模拟对手也应减少维护步骤，避免玩家把大量精力花在执行机器人的回合上。",
+        "作者计划尽可能让自己的作品支持1人游玩，同时承认单人版本设计本身需要独立的技能。这些是个人体验与设计取向，并非所有桌游都适用的统一标准。"
+      ]
+    },
+    {
+      "title": "《Dressmaker》立项复盘：用多种需求信号校验原型潜力",
+      "category": "开发访谈与实践",
+      "source": "Game Developer",
+      "published": "2026-11-19",
+      "url": "https://www.gamedeveloper.com/marketing/why-greenlighting-dressmaker-wasn-t-an-easy-decision-to-make",
+      "points": [
+        "Free Lives通常综合可玩原型下载与参与度、社交媒体反馈，以及创作者是否自发制作且获得超常播放量等信号评估项目；团队也意识到过早曝光可能消耗后续营销热度。",
+        "《Dressmaker》原型首月约1万次下载，低于团队其他原型，也缺少自然传播与发行商问询。但Instagram与TikTok的反馈显示另有潜在受众，团队在追加验证后，以受控的开发范围继续推进。",
+        "Ruan Rothman的复盘强调需要相互印证的多项信号：社交热度不一定转化为下载，原型下载也不一定预测Steam表现，不能用单一指标直接裁定项目价值。"
+      ]
+    },
+    {
+      "title": "叙事设计应从项目早期介入，让不同开发工种围绕共同故事协作",
+      "category": "开发访谈与实践",
+      "source": "Game Developer",
+      "published": "2026-11-19",
+      "url": "https://www.gamedeveloper.com/design/clair-obscur-expedition-33-s-narrative-lead-wants-to-change-game-funding",
+      "points": [
+        "《Clair Obscur: Expedition 33》前叙事负责人Jennifer Svedberg-Yen反对把叙事当成开发后期补上的外皮。她主张从早期就确立共同故事，让美术、玩法与其他工种相互支持。",
+        "文章介绍她希望通过新的支持方式培养叙事人才；具体运作机制尚未公布。本条保留其关于开发流程的观点，不把尚未公开的计划当成已经验证的方法。"
+      ]
+    },
+    {
+      "title": "《Control Resonant》创意总监访谈上线：关注关键开发决策",
+      "category": "开发访谈与实践",
+      "source": "Game Developer",
+      "published": "2026-11-20",
+      "url": "https://www.gamedeveloper.com/design/is-control-resonant-s-protagonist-a-sad-wet-man-ft-mikael-kasurinen",
+      "points": [
+        "本期Game Developer播客邀请创意总监Mikael Kasurinen，围绕《Control Resonant》制作过程中的困难决策展开访谈。公开节目介绍将其定位为开发经验交流；页面未提供完整文字记录，因此此处仅列出访谈主题与收听入口。"
+      ]
+    },
+    {
+      "title": "《英雄联盟》预告New Dawn：新版客户端确定，玩法细节待揭晓",
+      "category": "游戏机制与产品设计",
+      "source": "Game Developer",
+      "published": "2026-11-17",
+      "url": "https://www.gamedeveloper.com/pc/riot-unveils-new-dawn-the-next-evolution-of-league-of-legends",
+      "points": [
+        "Riot在2026年全球总决赛期间预告《League of Legends: New Dawn》，并将进一步披露时间定于2027年1月；团队确认将带来新版客户端。",
+        "公告提到玩法演进，但尚不足以判断改动规模、具体机制或是否涉及完整重做。对于长线运营产品，本次消息更适合作为基础体验更新的观察线索。"
+      ]
+    },
+    {
+      "title": "Discord面向开发者的新组合：社交接入、激励广告与游戏内商品赠礼",
+      "category": "市场洞察与运营",
+      "source": "Naavik",
+      "published": "2026-11-16",
+      "url": "https://naavik.substack.com/p/discords-path-to-ipo-needs-game-developers",
+      "points": [
+        "文章将Discord面向开发者的产品归为Social SDK、Quests与服务器内商业功能。SDK可把好友、在线状态、邀请和语音接入游戏；平台声称账号关联玩家留存提升，但这属于平台披露，不能直接视作因果效果。",
+        "Quests让用户通过观看预告或体验游戏获取装饰与Orbs。文章称约一半投放活动侧重召回流失玩家，指出熟人关系与已有关联账号可帮助开发者连接社区运营与回流。",
+        "在《Marvel Rivals》试点中，平台披露41%的购买属于赠礼，约四分之一赠礼流向流失或尚未游玩的用户；试点发生在节日期间且未披露销量，评估推广价值仍需关注样本和规模。"
+      ]
+    },
+    {
+      "title": "10月出海手游观察：合成助手、4X题材融合与益智广告素材",
+      "category": "市场洞察与运营",
+      "source": "Sensor Tower",
+      "published": "2026-11-19",
+      "url": "https://sensortower.com/zh-CN/blog/2026-10-cn-oversea-games",
+      "points": [
+        "《Gossip Harbor》加入可自动生成订单所需物品的宠物助手，延展合成棋盘上的订单完成方式。Sensor Tower估算其10月海外内购收入环比增长15%；同月活动及多项变化并存，不能据此单独归因于宠物功能。",
+        "《Top Force》以现代军事题材结合兵工厂经营、自动战斗与英雄养成；《怪物猎人：旅人》围绕狩猎、材料收集、装备制作并加入探索、建设和招募，呈现不同产品对成熟循环的组合。",
+        "《Rotate Rings》的核心为旋转相扣圆环、对齐缺口并解除连接，广告也围绕解环过程展示；其10月下载量被估算为超过1400万次。榜单内购收入与下载量不含第三方安卓渠道，广告收入采用另行统计口径。"
+      ]
+    }
+  ]
+}

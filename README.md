@@ -1,6 +1,6 @@
 # 游戏产品设计周报
 
-按来源采集文章、核实首次发布日期、生成中文 Markdown 简报。代码按功能放在 `code` 下，不依赖第三方 Python 包，适用于 Python 3.12+。本项目的根目录独立于父目录的其他项目。
+按来源采集文章、核实首次发布日期、生成中文 Markdown 简报。代码按功能放在 `code` 下，基础流程不依赖第三方 Python 包，适用于 Python 3.12+；单聊关键词机器人另需安装 Lark 官方 SDK。本项目的根目录独立于父目录的其他项目。
 
 ## 目录
 
@@ -32,7 +32,7 @@
 在项目根目录运行，以下命令只生成本地文件，不发送任何消息：
 
 ```powershell
-python -X utf8 code/cli.py generate --start 20260830 --end 20260926 --curated code/editorial/reviews/20260830-20260926.json
+python -X utf8 code/cli.py generate --start 20260830 --end 20260926 --curated code/editorial/reviews/20260830-20260926.json --local-only
 python -X utf8 -m unittest discover -s code/tests -v
 ```
 
@@ -67,6 +67,25 @@ python -X utf8 code/cli.py generate --start 20260830 --end 20260926
 
 ## Lark 云文档
 
+### 每周主题汇总（已固化）
+
+`generate` / `run` 在保存周报后，会从 `report_add/week` 重新汇总第43周起的全部周报，生成 `report_add/themes` 下三个 HTML 索引，并自动同步到现有的三个 Lark 主题文档。节点和起始周在 `code/config/theme-documents.json` 维护。每个主题按年-周排列，包含统计区间、带下划线的标题、可点击原文链接、来源与原有发布日期标签；末尾表头固定为“年-周、统计区间、统计篇数、备注1、备注2”，数字左对齐，备注留空。
+
+```powershell
+# 只生成本地简报与主题索引，供预览
+python -X utf8 code/cli.py generate --start 20261116 --end 20261122 --curated code/editorial/reviews/20261116-20261122.json --local-only
+# 检查全部主题计数，不联网
+python -X utf8 code/cli.py sync-themes --dry-run
+# 补同步三个现有主题文档
+python -X utf8 code/cli.py sync-themes
+```
+
+`.env` 中 `LARK_SYNC_THEMES=0` 可关闭默认云端同步；单次 `--local-only` 也可跳过。Windows 周任务调用同一 `run` 入口，因此使用同一主题同步流程，不必重新安装定时任务。原有 `-SyncWiki` 仍控制是否另建每周简报子文档。
+
+**应用权限与浏览器登录相互独立。** 后台自动运行使用本地应用凭据，需要知识库节点读取及新版文档读写权限，并须给应用访问这三个主题文档的权限。仅有发送机器人消息的权限不足以同步主题；失败时返回非零状态并保留已生成的本地文件，不会误报成功。
+
+同步前会校验目标标题、现有正文和变更状态；首次仅接管符合索引模板的文档。更新时先完整插入新版本，再移除原版本，实际统计表由官方 HTML 转块及嵌套块接口生成。成功后相同内容跳过；发现人工修改、并发编辑或上次写入结果不确定时停止，保留 `code/runtime/publishing/theme-*.json` 的原块备份与 `pending` 状态，人工核对后再恢复，禁止直接清除状态重发。运行锁会在进程退出时释放。
+
 云文档同步与机器人独立。本次按用户要求不发送机器人消息。配置 `.env` 中的 `LARK_APP_ID`、`LARK_APP_SECRET` 后，可逐份同步至指定 Wiki 节点下：
 
 ```powershell
@@ -79,7 +98,25 @@ python -X utf8 code/cli.py sync-wiki --file report_add/week/2026第36周简报.m
 
 机器人功能另需 `LARK_WEBHOOK_URL`，签名校验启用时设置 `LARK_WEBHOOK_SECRET`。仅显式执行 `push-bot --file 文件路径` 才发送，周任务不调用此入口。当前 webhook 以分段 Markdown 卡片发送正文，不上传 `.md` 附件。若需要附件，应另配置应用机器人收件群 ID 及文件上传、发消息权限。
 
+群机器人代码独立保存在 `code/publishing/webhook.py`，不需要应用的 App ID、App Secret 或先建立云文档。在项目根目录 `.env` 中填写以下两项（示例为掩码，不是真实凭据）：
+
+```dotenv
+LARK_WEBHOOK_URL=https://open.larksuite.com/open-apis/bot/v2/hook/********
+LARK_WEBHOOK_SECRET=********
+```
+
+先预览消息卡片，再显式发送：
+
+```powershell
+python -X utf8 code/cli.py push-bot --file "report_add/week/2026第46周简报.md" --dry-run
+python -X utf8 code/cli.py push-bot --file "report_add/week/2026第46周简报.md"
+```
+
+`--dry-run` 不联网、不读取或显示签名密钥、不写发送状态。正式发送会自动签名、按 UTF-8 字节分段并记录进度，相同简报再次执行会跳过已发送的分段。若提示发送结果不确定，先核对群消息和 `code/runtime/publishing/*.webhook.json`，不要直接清除状态重发。机器人若配置了关键词或 IP 白名单，还需让简报内容和运行环境满足相应条件。
+
 ## Windows 定时任务
+
+需要单聊发送关键词并获取简报附件，可使用独立机器人。配置与启动方式见 [单聊机器人说明](code/interactions/README.md)。
 
 安装脚本会注册每周一北京时间 10:15 执行的任务；会检查系统时区，拒绝覆盖同名任务。生成上一周内容，含锁机制防止重叠运行，运行失败不继续同步。本次仅提供脚本，安装前须准备自动摘要配置，电脑需开机、联网，且执行账户有 Python 和配置文件访问权限。
 
