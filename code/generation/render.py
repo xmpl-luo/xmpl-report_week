@@ -15,7 +15,7 @@ def source_website(source):
     return "Fandom" if name == "Fandom / Game Wiki" else name
 
 
-def render(start, end, entries, coverage):
+def render(start, end, entries, coverage, restricted_candidates=None):
     title = title_for(start, end)
     lines = [f"# {title}", "", f"统计区间：{start:%Y%m%d}-{end:%Y%m%d}", ""]
     count = 0
@@ -42,6 +42,14 @@ def render(start, end, entries, coverage):
                 lines += [f"关联原文：{entry['original_url']}", ""]
     if not count:
         raise ValueError("没有可核实条目，拒绝生成空白简报")
+    restricted = [e for e in (restricted_candidates or []) if str(start) <= e["published"] <= str(end)]
+    if restricted:
+        lines += ["## 付费与访问受限链接", "", "以下内容尚未读取全文，仅保留链接及访问状态，不计入正文信息条数。", ""]
+        for i, item in enumerate(restricted, 1):
+            lines += [f"{i}. {item.get('title', item['source'])}", "",
+                      f"   链接：[{item['url']}]({item['url']})", "",
+                      f"   来源：{item['source']}｜{item.get('date_label', '发布日期')}：{item['published']}", "",
+                      f"   访问状态：{item['status']}", ""]
     lines += ["## 来源统计", "", "| 来源网站 | 信息条数 |", "| --- | :--- |"]
     sources = [*SOURCE_ORDER, *sorted(set(source_counts) - set(SOURCE_ORDER))]
     lines += [f"| {source} | {source_counts[source]} |" for source in sources]

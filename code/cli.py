@@ -86,6 +86,7 @@ def main(argv=None):
             raise ValueError("人工摘要JSON必须包含 entries 与 coverage")
         entries = curated["entries"]
         coverage = curated["coverage"]
+        restricted_candidates = curated.get("restricted_candidates", [])
     else:
         bundle = read_json(bundle_path)
         if not bundle:
@@ -102,6 +103,7 @@ def main(argv=None):
             if entry:
                 entries.append(entry)
         coverage = [f"{r['source']}：采集{r['included']}篇；状态{r['status']}，不表示完整覆盖。" for r in bundle["audit"]]
+        restricted_candidates = []
     seen = set()
     for entry in entries:
         validate(entry)
@@ -117,7 +119,7 @@ def main(argv=None):
     rendered = []
     for first, last in windows:
         matching = sorted([e for e in entries if first <= parse_date(e["published"]) <= last], key=lambda e:(e["published"],e["url"]))
-        text = render(first, last, matching, coverage)
+        text = render(first, last, matching, coverage, restricted_candidates)
         path = ROOT / "report_add/week" / (title_for(first, last) + ".md")
         if path.exists() and path.read_text(encoding="utf-8") != text:
             raise ValueError(f"已有不同内容的同名简报，拒绝覆盖：{path.name}")

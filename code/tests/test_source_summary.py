@@ -10,6 +10,19 @@ from generation.render import render
 
 
 class SourceSummaryTests(unittest.TestCase):
+    def test_restricted_links_are_separate_and_not_counted(self):
+        entry = dict(title='正文', category='游戏机制与产品设计', points=['已核实摘要'],
+                     published='2026-11-24', url='https://example.com/article', source='Naavik')
+        restricted = [dict(title='付费文章', source='Substack', published='2026-11-25',
+                           url='https://example.com/paid', status='需付费订阅'),
+                      dict(title='区间外文章', source='Substack', published='2026-11-30',
+                           url='https://example.com/later', status='访问受限')]
+        report = render(date(2026,11,23), date(2026,11,29), [entry], [], restricted)
+        self.assertIn('1. 付费文章\n\n   链接：[https://example.com/paid]', report)
+        self.assertNotIn('区间外文章', report)
+        self.assertIn('| Substack | 0 |', report)
+        self.assertIn('| **合计** | **1** |', report)
+
     def test_week_43_matches_approved_table(self):
         bundle = read_json(CODE / 'editorial/reviews/20261019-20261115.json')
         entries = [e for e in bundle['entries'] if '2026-10-19' <= e['published'] <= '2026-10-25']
