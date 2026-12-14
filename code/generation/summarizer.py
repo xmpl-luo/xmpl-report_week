@@ -26,8 +26,8 @@ def validate(entry):
     if not isinstance(entry.get("title"), str) or not entry["title"].strip():
         raise ValueError("摘要标题为空")
     points = entry.get("points")
-    if not isinstance(points, list) or not 1 <= len(points) <= 3 or not all(isinstance(p, str) and p.strip() for p in points):
-        raise ValueError("摘要应包含1至3条要点")
+    if not isinstance(points, list) or not 1 <= len(points) <= 12 or not all(isinstance(p, str) and p.strip() for p in points):
+        raise ValueError("摘要应包含1至12条要点；长篇汇总按主题分组覆盖")
     return entry
 
 
@@ -54,7 +54,7 @@ def summarize(article):
     schema = {"type":"object", "properties":{
         "relevant":{"type":"boolean"}, "title":{"type":"string"},
         "category":{"type":"string", "enum":CATEGORIES},
-        "points":{"type":"array", "items":{"type":"string"}, "minItems":1, "maxItems":3},
+        "points":{"type":"array", "items":{"type":"string"}, "minItems":1, "maxItems":12},
         "detail_exception":{"type":"string"}},
         "required":["relevant","title","category","points","detail_exception"], "additionalProperties":False}
     result = api(os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/") + "/responses",

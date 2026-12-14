@@ -60,7 +60,8 @@ class DetailPolicyTests(unittest.TestCase):
     def test_current_detailed_brief_passes(self):
         path = Path(__file__).resolve().parents[1] / 'editorial/reviews/20261207-20261213.json'
         entries = json.loads(path.read_text(encoding='utf8'))['entries']
-        self.assertEqual(len(entries), 45)
+        self.assertEqual(len(entries), 47)
+        self.assertEqual(len({entry['url'] for entry in entries}), 47)
         for entry in entries:
             with self.subTest(title=entry['title']):
                 validate_detail(entry)

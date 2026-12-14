@@ -12,22 +12,28 @@
     "Naavik两篇通过公开RSS取得长篇主文。登录不是所有正文获取方式的必要条件，不把付费墙导言伪装为全文。",
     "Substack覆盖已发现出版物，不声称穷尽整个平台；GameDev Reports周回顾重载七篇导读，去重不另计。Premium标Paid且有付费继续提示，单列受限。",
     "GameDev India的/feed返回的是用户资料HTML而非RSS，无法由此核实本周文章，不能断言该出版物无内容。非游戏政治、泛文化内容排除。",
-    "Quisicosas六期按每期一条选读，规则简介不是完整规则评测。标题08日一期实际发布时间为北京时间09日，11日一期为12日；13日一期落在北京时间14日，排除。",
+    "Quisicosas六期按每期一条选读，规则简介不是完整规则评测；已按整期数量和覆盖范围修正六期摘要。标题08日一期实际发布时间为北京时间09日，11日一期为12日；13日一期落在北京时间14日，排除。",
     "Fandom通过Edge读取三个Wiki的创建信息和区间内固定修订，均为新条目，未遍历所有Wiki。Snowshoe Hare游戏内上线与Wiki创建日期不同，分别说明。",
     "Fandom主站五条GameSpot导览原文HTTP403，Edge首篇抽查显示Cloudflare验证，未绕过验证；其日期仅按导览收录列出。",
-    "另列八条付费或访问受限链接，不计正文来源统计。只本地生成附件与主题索引，未执行机器人发送、Lark发布或GitHub推送。"
+    "另列八条付费或访问受限链接，不计正文来源统计。只本地生成附件与主题索引，未执行机器人发送、Lark发布或GitHub推送。",
+    "2026-12-14漏项补全：新增Dego的Kirby系列导览与Fandom Dandy’s World圣诞活动，GameRefinery按全文全部主要产品分组重写。Substack与Fandom仍不声明平台穷尽；Fandom仅引用12月13日固定修订，未把12月14日子页更新回填本周。"
   ],
   "entries": [
     {
-      "title": "十一月手游运营复盘：合作资源传递、跨活动目标与4X合成玩法",
+      "title": "十一月手游运营完整复盘：合作、放置、合成、主题赛季与商业化调整",
       "source": "GameRefinery",
       "category": "游戏机制与产品设计",
       "published": "2026-12-10",
       "url": "https://www.gamerefinery.com/mobile-game-market-review-november-2026/",
       "points": [
-        "合作活动把“帮队友”做成直接决策：《MONOPOLY GO!》的Franken Paths由四人各推进一条路径，每次转动可选择前进或支援；自己完成后仍可继续给未完成队友送分，以获得全队大奖。另一项K-Pop Demon Hunters Partners活动让积分来回传递后增值，但必须在截止前花掉，增加了协调时机与最终兑现的取舍。",
-        "活动之间开始共享长期目标：《Royal Kingdom》的Medal Missions用整月奖励承接其他活动的参与进度；《Whiteout Survival》的Mergeventure则让玩家消耗能量生成物品、两两合成，交付指定物品清除迷雾、扩展棋盘，再通过图鉴、进度轨和活动商店形成多层奖励。",
-        "商业化也在调整：《Word Jam》把拼词与拆机关结合，取出的无用字母进入五格暂存区，格满即失败，续关和道具由此具有明确使用场景。《Last War》赛季通行证改由免费券解锁，周卡用宝石续期；作者将其解读为内容断档后的留存修复，但尚未观察到持续收入回升。"
+        "本文是11月手游市场与运营的多产品月报，12月10日发布，覆盖休闲与中重度游戏；下述11月事件按文章发布日期纳入第50周，不写成12月新增活动。案例包含Fishdom、MONOPOLY GO!、Royal Kingdom、Butcher Hero、Gleaming Slots、Jackpot Go、Word Jam、Clash of Clans、Brawl Stars、8 Ball Pool、Whiteout Survival、Last War、Call of Duty: Mobile与Brave Frontier Legion等，整篇仍计一条来源信息。",
+        "休闲游戏引入较深的副玩法：《Fishdom》时隔两年半恢复Emerald Mines并改名Emerald Hunt，玩家收集、培养采矿蟹，挖掘钥匙并挑战越来越难的矿区，以近似Gold and Goblins的放置进度打断常规三消循环。《MONOPOLY GO!》的四人Franken Paths让每次转动都可选择推进自己或支援队友，个人完成后还能继续为全队大奖送分；K-Pop Demon Hunters Partners则让积分在伙伴间传递后增值，但必须在截止前有人兑现，增加沟通和时机选择。",
+        "跨活动目标与长期成长并行：《Royal Kingdom》的Medal Missions用整月目标承接其他限时活动进度，鼓励玩家参与原本可能忽略的副模式；作者同时回溯Gossip Harbor、Tasty Travels和Township的类似做法。《Butcher Hero》让玩家探索岛屿、砍树、战斗获取永久属性，并追寻隐藏宝藏和每日狩猎；10月26日更新排行榜及四个活动Boss，随后衔接11月买量，11月29日到达美国iOS畅销榜第49。时间上的配合是作者观察，不能单凭榜单证明某一功能导致增长。",
+        "付费触点建立在具体约束上：《Word Jam》把拼词与拆机关结合，玩家抽出字母销钉完成当前单词、移开面板并揭露下层字母；无倒计时，但不适用字母占用五格暂存区，格满失败，取出顺序因此影响续关、道具与激励广告需求。《Gleaming Slots》和《Jackpot Go》在抽奖体系旁增加普通娱乐虚拟货币内购，扩大无需兑奖的娱乐消费入口；Jackpot Go月初到达美国iOS畅销第66，月底退至第123，也说明短期付费增长不等于长期留存已解决。",
+        "GTA VI的文化热度被转成各自的LiveOps，文中是戏仿与借势，并非都属于官方授权联动：《Clash of Clans》11月19日Grand Town Hall Assault首次提供4倍战斗速度；《Brawl Stars》的Brawl Vice把80年代犯罪主题贯穿通行证皮肤、音乐、商店外观和宣传片；《8 Ball Pool》11月4日至24日的Ocean Drive Heist将任务、赌场／博物馆／银行三种PvP模式、排行榜与礼包串起，Heist Tokens统一进入活动商店。",
+        "4X同时尝试休闲化与付费改造：《Whiteout Survival》的Mergeventure让玩家消耗能量生成物品、两两合成，用指定物品清除迷雾和扩张棋盘，图鉴、奖励轨与满级物品产出的Merge Coins商店构成多层目标；作者推测此类测试可能再迁往Kingshot。《Last War》赛季7以免费券解锁赛季通行证，周通行证改为宝石续期，任务奖励仍保留；作者将其解读为内容断档后的活跃修复，但文章观察期尚无持续收入反弹。",
+        "射击游戏以模式、任务与联动组成内容包：《Call of Duty: Mobile》将Verdansk加入100人Battle Royale、FPP Classless Royale、Create Your Truth与DMZ: Recon，承接Warzone Mobile关闭后的玩家需求；三章Operation: Verdansk Convergence、七周年活动和Ford Contracts同步支撑回流。限时合同让玩家在对局驾驶Mustang GTD或F-150 Raptor，永久车辆外观则通过Lucky Draw商业化，限时体验与长期收藏是不同入口。",
+        "经典IP也在调整核心节奏：《Brave Frontier Legion》保留系列单位与复古JRPG外观，将回合战斗替换为自动战斗，适配更短会话及放置成长；11月27日美国上线后曾到下载第28、畅销第129。作者强调真正检验是能否跨过首发流失期，不能据初期榜位判断长期成功。整篇共同呈现副玩法跨品类迁移、活动相互关联、文化主题包装及付费向参与激励转移等方向，各案例的效果判断保留原文观察边界。"
       ]
     },
     {
@@ -445,75 +451,858 @@
       ]
     },
     {
-      "title": "Quisicosas 07日选读：冬夜守灯与日记循环",
+      "title": "Quisicosas 07日汇总：25项单人游戏、纸面解谜与规则资源导览",
       "source": "Substack · Quisicosas",
       "category": "游戏机制与产品设计",
       "published": "2026-12-07",
       "url": "https://quisicosas.substack.com/p/quisicosas-del-07122026",
       "points": [
-        "玩家扮演冬夜小路旁的守灯人，连续照看七个夜晚。每晚先点灯、记录天气，再对三个四选一提示表各抛两次硬币：决定“灯为谁亮”“路上来了什么”“灯需要处理什么”。组合可能是等晚归者、遇到一小队旅人，同时发现灯油比预期少，让同一守灯任务产生不同情境。",
-        "随机结果不是胜负判定，而是日记素材：玩家结合当晚预设的故事框架，按“点灯→守望→最后从门口看一眼”写三段短记录，每篇以“今晚灯为……一直亮着”一类固定句式收束。第七夜之后写交接记录，交给下一位守灯人，使七晚经历形成完整开端与结束。",
-        "规则只需要硬币、纸笔或日记，每晚约20—30分钟；没有战斗或必须到来的灾难，压力来自照顾责任和想象中的旅人，而非失败惩罚。设计上可借鉴“固定流程＋少量随机情境＋明确章节终点”组织轻量叙事。本条依据公开导览中的规则简介，未试玩完整PDF。"
+        "这是一篇作者按个人兴趣编选的新品／资源导览，共列25项产品：21项来自itch.io，4项来自DriveThruRPG；包括游戏、扩展、免费快速入门和随机表，不是只分析《The Window Light》，也不等于25款首次发行的新游戏。内容覆盖温馨日记、校园幻想、侦探推理、恐怖生存、纸笔解谜及通用规则工具。",
+        "代表玩法差异很大：《Emberwych Academy》用90个游戏日和675条提示组织魔法学校生活；《Shot Words》把词语接龙与18洞高尔夫路径结合；《The Meridian Sapphire》限制玩家用15次提问调查六名嫌疑人；《Low Tide Ledger》则在25轮内向5×5棋盘放置不同生物，按邻接和分布计分。不能用“守灯日记”概括这一期的全部体验。",
+        "此外还有《The Rain House》《The Night Guard of the Little Museum》等日记作品，《It Burns Blue》《The Thread》等恐怖冒险，以及GM Pocket Tables、SOLO FROM ZERO、OMNISIX SOLO等辅助表或规则入口。原文以逐项产品介绍、链接和部分价格供读者自行发现作品，并未提出统一的设计结论；原文可查看完整25项名称、价格及产品入口。"
+      ],
+      "roundup_count": 25,
+      "roundup_inventory": [
+        {
+          "title": "The Window Light",
+          "url": "https://thequiethourspress.itch.io/the-window-light?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Emberwych Academy: Year One",
+          "url": "https://odetteashcombe.itch.io/emberwych-academy-year-one?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Shot Words ❶",
+          "url": "https://synaps-games.itch.io/shot-words?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "It Burns Blue",
+          "url": "https://triple-games-online.itch.io/it-burns-blue?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Little Constellations",
+          "url": "https://scatteredsprig.itch.io/little-constellations?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Meridian Sapphire",
+          "url": "https://mia267.itch.io/the-meridian-sapphire?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Rain House — Thirty Days of Looking After Someone Else’s Home",
+          "url": "https://thequiethourspress.itch.io/the-rain-house?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Night Guard of the Little Museum",
+          "url": "https://thequiethourspress.itch.io/the-night-guard-of-the-little-museum?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Glasshouse Lines",
+          "url": "https://pxgj.itch.io/glasshouse-lines?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "A Season at the Lighthouse (cozy solo journaling game)",
+          "url": "https://bcqrty.itch.io/a-season-at-the-lighthouse-cozy-solo-journaling-game?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Death on the Aurora Express",
+          "url": "https://mia267.itch.io/death-on-the-aurora-express?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "THE CLOSED HAND: A CIVIC AUTOPSY",
+          "url": "https://vespermorph.itch.io/the-closed-hand-a-civic-autopsy?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Low Tide Ledger",
+          "url": "https://keimori-lab.itch.io/low-tide-ledger?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "MACABRE FRIDAY",
+          "url": "https://belmonth.itch.io/macabre-sanday?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Thread (d20 Version)",
+          "url": "https://4rch3rdedi.itch.io/the-thread-d20-version?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Where’s My Mimic?",
+          "url": "https://aunty-goblin.itch.io/wheres-my-mimic?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "100 Goblins Go Climb The Wizard Tower!",
+          "url": "https://berate.itch.io/100-goblins-go-climb-the-wizard-tower?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Trouble On Route 375",
+          "url": "https://lasttales.itch.io/trouble-on-route-375?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "GM Pocket Tables d6 Sampler – 8 small fantasy tables for any system",
+          "url": "https://juliusschmidt.itch.io/gm-pocket-d6-sampler?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "SOLO FROM ZERO",
+          "url": "https://miyamiya1919.itch.io/solo-from-zero?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Micro Terror",
+          "url": "https://lucidgnome.itch.io/micro-terror?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Little Companion: Free Quickstart Edition",
+          "url": "https://www.drivethrurpg.com/product/601743/Little-Companion-Free-Quickstart-Edition?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Blighted Orchard Portents: d100 Tables (System-Agnostic)",
+          "url": "https://www.drivethrurpg.com/product/602178/100-Blighted-Orchard-Portents-d100-Tables-SystemAgnostic?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Forgotten Tower Whispers: d100 Tables (System-Agnostic)",
+          "url": "https://www.drivethrurpg.com/product/602166/100-Forgotten-Tower-Whispers-d100-Tables-SystemAgnostic?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "OMNISIX SOLO",
+          "url": "https://www.drivethrurpg.com/product/602139/OMNISIX-SOLO?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        }
       ]
     },
     {
-      "title": "Quisicosas 08日选读：有限巡逻与可追溯推理",
+      "title": "Quisicosas 08日汇总：24项侦探、恐怖、日记游戏与扩展导览",
       "source": "Substack · Quisicosas",
       "category": "游戏机制与产品设计",
       "published": "2026-12-09",
       "url": "https://quisicosas.substack.com/p/quisicosas-del-08122026",
       "points": [
-        "《The Fourteenth Seal》是15—25分钟单人侦探案：四名嫌疑人、七份关联证据，玩家交叉解读运输记录、坐标密码与证词，填写调查表；六级渐进提示和独立答案说明降低卡关成本。作者称用程序检查逻辑但尚无真人测试，唯一解与线索易理解是两种不同验证。",
-        "《The Killer Moves at Night》让凶手每夜在一处作案后步行回藏身点，玩家依据路线证据缩小区域，并决定把唯一的晨间巡逻派到哪里。搜错会让凶手迁移、地图或后续局势变化，最多二十夜、三个阶段把前次行动带进下一幕。",
-        "两个案例的区别是“固定证据解题”与“在不确定性下承担行动后果”：后者把等待更多信息与尽早阻止伤亡放在一起，并提供训练案、术语说明和分级提示。这里是当期规则简介选读，未购买完整规则或进行实测。"
+        "本期是24项产品与资源的集合：15项itch.io、9项DriveThruRPG。除了此前选取的两款侦探游戏，还包含超自然恐怖、关系日记、圣诞日常、纸笔逻辑谜题、战术玩法、扩展和随机表；部分为免费作品或样例，不能把它当成仅有两个游戏的玩法分析。",
+        "《The Fourteenth Seal》以四名嫌疑人和七份证据进行短时推理；《The Killer Moves at Night》则让每次巡逻影响后续追捕。《The Locked Wing》用袋中明暗珠子的比例表示信任与恐惧，探索和相处会改变抽取结果；《Beaconline: Night Shift》结合行列总数与相邻格计数修复信号网络，体现同一期中叙事与纯逻辑玩法并存。",
+        "文章还收录《SISYPHUS》《The Door at 3:13 AM》《The Blackwood Tapes》、2D6 Dungeon Thief扩展及多种d100资源。它的用途是发现并比较产品，不是作者对所有作品完成试玩后的综合评测；原文可查看完整24项及产品入口。"
+      ],
+      "roundup_count": 24,
+      "roundup_inventory": [
+        {
+          "title": "The Fourteenth Seal – A Solo Detective Mystery",
+          "url": "https://dontonman.itch.io/the-fourteenth-seal?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Killer Moves at Night",
+          "url": "https://logicgame.itch.io/the-killer-moves-at-night?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "SISYPHUS in... BETWEEN A ROCK & A HARD PLACE",
+          "url": "https://senorrandom.itch.io/sisyphus-jrnl?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Door at 3:13 AM: A Solo Horror RPG",
+          "url": "https://smartaipacks.itch.io/the-door-at-313-am?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Blackwood Tapes: A Solo Horror RPG",
+          "url": "https://smartaipacks.itch.io/the-blackwood-tapes?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Locked Wing",
+          "url": "https://lilithsrpgs.itch.io/the-locked-wing?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Letter That Never Arrived",
+          "url": "https://aldrwin.itch.io/the-letter-that-never-arrived?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Beaconline: Night Shift",
+          "url": "https://kiyaixxx.itch.io/beaconline-night-shift?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Ninth Chair: Case Papers",
+          "url": "https://oakhaven.itch.io/the-ninth-chair-case-papers?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Christmas at the Gingerbread Bakery",
+          "url": "https://eduscapes.itch.io/christmas-at-the-gingerbread-bakery?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Homeworld Song",
+          "url": "https://tedbushman.itch.io/homeworld-song?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "DEAD SIGNAL A Solo Tactical Horror Puzzle Game",
+          "url": "https://rf-designer.itch.io/dead-signal-a-solo-tactical-horror-puzzle-game?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Killer Performance: Case File Edition",
+          "url": "https://mostlymurder.itch.io/killer-performance-case-file?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Armour under the Midnight Sun",
+          "url": "https://hoganborg.itch.io/armour-under-the-midnight-sun?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Last Ride at Mothbell Pier",
+          "url": "https://kakshay.itch.io/last-ride-at-mothbell-pier?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "2D6 Dungeon Thief Companion Expansion",
+          "url": "https://www.drivethrurpg.com/product/602377/2D6-Dungeon--Thief-Companion-Expansion?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "VAMPIRE: An Urban Fantasy Solo Journaling RPG",
+          "url": "https://www.drivethrurpg.com/product/602310/VAMPIRE-A-Supernatural-Solo-Journaling-RPG?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Frogmouth",
+          "url": "https://www.drivethrurpg.com/product/602263/Frogmouth?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Topikus Dark Fantasy: Solo RPG",
+          "url": "https://www.drivethrurpg.com/product/602213/Topikus-Dark-Fantasy-Solo-RPG?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Rotting Cellar Recipes: d100 Tables (System-Agnostic)",
+          "url": "https://www.drivethrurpg.com/product/602330/100-Rotting-Cellar-Recipes-d100-Tables-SystemAgnostic?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Veiled Market Bargains: d100 Tables (System-Agnostic)",
+          "url": "https://www.drivethrurpg.com/product/602320/100-Veiled-Market-Bargains-d100-Tables-SystemAgnostic?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "A Bowl of Temporal Soup - Solo RPG",
+          "url": "https://www.drivethrurpg.com/product/580318/A-Bowl-of-Temporal-Soup--Solo-RPG?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Whispered Forest Portents: d100 Tables (System-Agnostic)",
+          "url": "https://www.drivethrurpg.com/product/601008/100-Whispered-Forest-Portents-d100-Tables-SystemAgnostic?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "The Defiant North 10A - Black Sails of Gorvik (Solo 5e or Shadowdark Adventure)",
+          "url": "https://www.drivethrurpg.com/product/601000/The-Defiant-North-10A--Black-Sails-of-Gorvik-Solo-5e-or-Shadowdark-Adventure?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        }
       ]
     },
     {
-      "title": "Quisicosas 09日选读：照顾乘客还是操纵渡船",
+      "title": "Quisicosas 09日汇总：23项日记、模拟、恐怖与叙事工具导览",
       "source": "Substack · Quisicosas",
       "category": "游戏机制与产品设计",
       "published": "2026-12-09",
       "url": "https://quisicosas.substack.com/p/quisicosas-del-09122026",
       "points": [
-        "《The Lantern Ferry》安排六次渡河，每次用d6生成提示，再在“照顾”——听乘客讲述——与“掌舵”——处理船务——之间选择。36条提示分布于三段河道，决策累积后走向三个结局，单局约20—40分钟，附完整示例与可打印航行日志。",
-        "这种取舍让叙事与职责争夺同一回合：花时间理解乘客会改变人与人的体验，但船也需要照料。章节数、明确两类行动和终局数量为开放写作设置边界，避免让新玩家面对完全空白的日记。",
-        "同一期《DEAD AIR》把这一低负担叙事改成恐怖方向：玩家在七个逐渐异常的夜班中维持广播，管理设备、理智与电台完整度，调查不可能的来电并选择结局。以上仅依据公开导览，未试玩完整产品。"
+        "本期共列23项产品与资源，其中itch.io 16项、DriveThruRPG 7项；范围从单人渡船日记、广播恐怖延伸到修复小屋、花店模拟、幻想冒险、叙事辅助工具和随机表。此前只写《The Lantern Ferry》与《DEAD AIR》，遗漏了这是一份多类型作品集合的基本信息。",
+        "代表内容包括：《The Lantern Ferry》以六次渡河和照顾乘客／处理船务的选择推动故事；《DEAD AIR》在七个夜班中管理广播设备与理智；《A Little Place to Call Home》围绕七天修复小屋、收集资源和结识村民；《Petals & Potions》采用魔法花店经营题材。它们在叙事氛围与玩家日常目标上有明显区别。",
+        "本期还提供The Lantern Oracle的Saltwind、Neon、Hollow Night和Starfarer四个版本，以及不同题材的d100表与故事钩子资源。这里是产品简介和导流合集，不能把工具版本数当作全新独立游戏数；原文可查看完整23项名称及产品入口。"
+      ],
+      "roundup_count": 23,
+      "roundup_inventory": [
+        {
+          "title": "The Lantern Ferry — A Solo Journaling Game",
+          "url": "https://odinthoihiendai.itch.io/the-lantern-ferry?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "DEAD AIR — Some frequencies should never be found.",
+          "url": "https://smartaipacks.itch.io/dead-air?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "A Little Place to Call Home",
+          "url": "https://seventhmeadowgames.itch.io/a-little-place-to-call-home?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Petals & Potions: An Enchanted Flower Shop Simulation",
+          "url": "https://seventhmeadowgames.itch.io/petals-potions-an-enchanted-flower-shop-simulation?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Backpack Through Time",
+          "url": "https://tugtolo8.itch.io/backpack-through-time?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "HachiSai",
+          "url": "https://oldgamesensei.itch.io/hachisai?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Lantern Oracle: Saltwind Edition",
+          "url": "https://marigoldgrid.itch.io/lantern-oracle-saltwind?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Lantern Oracle: Neon Edition",
+          "url": "https://marigoldgrid.itch.io/lantern-oracle-neon?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Stepmother",
+          "url": "https://wrong-route-games.itch.io/the-stepmother?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Lantern Oracle: Hollow Night Edition",
+          "url": "https://marigoldgrid.itch.io/lantern-oracle-hollow-night?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Lantern Oracle: Starfarer Edition",
+          "url": "https://marigoldgrid.itch.io/lantern-oracle-starfarer?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Keyper",
+          "url": "https://arabella93.itch.io/keyper?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "A Day at the Winter Market",
+          "url": "https://plotbunnygames.itch.io/a-day-at-the-winter-market?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Our housemate from the stars",
+          "url": "https://cerultyll.itch.io/our-housemate-from-the-stars?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Solo Beast",
+          "url": "https://dayyo.itch.io/solo-beast?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Frost & Kettle",
+          "url": "https://bamsunipixel.itch.io/frost-kettle?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "FORJA DE HÉROES",
+          "url": "https://www.drivethrurpg.com/product/600837/Forja-de-heroes?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Haunted Lullabies: d100 Tables (System-Agnostic)",
+          "url": "https://www.drivethrurpg.com/product/602490/100-Haunted-Lullabies-d100-Tables-SystemAgnostic?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Forgotten Cryptic Symbols: d100 Tables (System-Agnostic)",
+          "url": "https://www.drivethrurpg.com/product/602503/100-Forgotten-Cryptic-Symbols-d100-Tables-SystemAgnostic?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "20 Street Events",
+          "url": "https://www.drivethrurpg.com/product/594191/20-Street-Events?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "20 Strange Places",
+          "url": "https://www.drivethrurpg.com/product/594193/20-Strange-Places?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Broken Clockwork Parts: d100 Tables (System-Agnostic)",
+          "url": "https://www.drivethrurpg.com/product/602439/100-Broken-Clockwork-Parts-d100-Tables-SystemAgnostic?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Big A** Book of Hooks -Long Haul Edition",
+          "url": "https://www.drivethrurpg.com/product/602403/Big-A-Book-of-Hooks-Long-Haul-Edition?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        }
       ]
     },
     {
-      "title": "Quisicosas 10日选读：纸面证据与免费训练案",
+      "title": "Quisicosas 10日汇总：28项案件、角色扮演、探索与规则资源导览",
       "source": "Substack · Quisicosas",
       "category": "游戏机制与产品设计",
       "published": "2026-12-10",
       "url": "https://quisicosas.substack.com/p/quisicosas-del-10122026",
       "points": [
-        "《Cold Case Files Vol.1》把三个未解案件做成可打印证据包：每案有警方报告、嫌疑人信息和约10—11页证据，如证词、收据、车票与信件；玩家铺开材料、核对时间线与不在场证明，再用独立封存答案核验，目标单案45—90分钟。",
-        "《The Quarter-Hour Murder》先用约十分钟免费训练案教学：三名嫌疑人各对应一件武器和一个地点，四条真实线索让玩家在逻辑表中用叉和圈排除／确认。最后给详细推导，让玩家理解操作方式后再进入完整案。",
-        "完整案将宾客每隔十五分钟随钟声移动的路径与死亡时间结合；训练样例、渐进提示和独立解答分别承担入门、救援、核验功能。可借鉴的重点是把“会不会玩”与正式谜题难度分开，本条仍是规则介绍而非实测评测。"
+        "本期收录28项产品与资源：itch.io 25项、DriveThruRPG 3项。除案件推理外，还包含吸血鬼日记、地城生成与探索、战术小规模战斗、温馨经营、印玩产品和随机表；快速入门、完整版、系列续作或不同产品形态分别列项，不能直接称为28款完全不同的新游戏。",
+        "案件类以《Cold Case Files》《The Quarter-Hour Murder》和《Counterfoil Detective》等为入口；前两者分别提供多份证据核验与免费的逻辑表训练案。另一方面，《So You’ve Met a Thousand Year Old Vampire》侧重角色关系日记，Analog Dungeon Maker提供地城生成工具，TUSK × TUATH连接战术与地下探索，说明主题远不止“纸面案件教学”。",
+        "《Left Luggage at Wrenfold Junction》同时出现免费快速入门和完整版本，《The Quarter-Hour Murder》也有训练案与完整版；索引保留原文28个产品条目，不把这些重复产品线计算为28款独立游戏。文章属于发现导览，原文可查看完整条目与产品入口。"
+      ],
+      "roundup_count": 28,
+      "roundup_inventory": [
+        {
+          "title": "Cold Case Files Vol. 1: Three Printable Murder Mystery Detective Games",
+          "url": "https://digitalshelfuk.itch.io/cold-case-files-vol-1?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Quarter-Hour Murder: Free Quickstart (Hollow Bay Training Case)",
+          "url": "https://olivelleprints.itch.io/the-quarter-hour-murder-free-quickstart?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "So You’ve Met a Thousand Year Old Vampire",
+          "url": "https://timhutchings.itch.io/so-youve-met-a-thousand-year-old-vampire?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Counterfoil Detective",
+          "url": "https://rookfoldstudio.itch.io/counterfoil-detective?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Analog Dungeon Maker Using Popular Shapes",
+          "url": "https://junkyardtornado.itch.io/analog-dungeon-maker-using-popular-shapes?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Lands of Legend",
+          "url": "https://belmonth.itch.io/lands-of-legend?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Persephone Daughter of Spring, Mini 12 Page Printable Solo Journaling RPG",
+          "url": "https://bookishtroves.itch.io/persephone-daughter-of-spring?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Left Luggage at Wrenfold Junction: Free Quickstart",
+          "url": "https://olivelleprints.itch.io/left-luggage-at-wrenfold-junction-free-quickstart?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Middle Age Sleep Simulator",
+          "url": "https://michael-klamerus.itch.io/middle-age-sleep-simulator?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Clappers of Eastbank",
+          "url": "https://arrivingincorrectly.itch.io/the-clappers-of-eastbank?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Left Luggage at Wrenfold Junction — A Cozy Mystery Solo Journaling Game",
+          "url": "https://olivelleprints.itch.io/left-luggage-at-wrenfold-junction-a-cozy-mystery-solo-journaling-game?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Quarter-Hour Murder — Printable Murder Mystery Case File",
+          "url": "https://olivelleprints.itch.io/the-quarter-hour-murder-printable-murder-mystery-case-file?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "La valija equivocada",
+          "url": "https://masterbk4.itch.io/la-valija-equivocada?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Fan-made Cyberpunk TCG Solo TTRPG Ruleset",
+          "url": "https://soloistventure.itch.io/fan-made-cyberpunk-tcg-solo-ttrpg-ruleset?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "One Shot Crawl 3",
+          "url": "https://tinypaperquest.itch.io/one-shot-crawl-3?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "One Shot Crawl 2",
+          "url": "https://tinypaperquest.itch.io/one-shot-crawl-2?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "TUSK × TUATH — Tactical Skirmish & Undercroft RPG",
+          "url": "https://lobocor-systems.itch.io/tusk-tuath?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Nightingale Black Box",
+          "url": "https://abstract-engineer.itch.io/nightingale-black-box?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Willowmere Inn 🌿",
+          "url": "https://seventhmeadowgames.itch.io/the-willowmere-inn?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "WARD 13",
+          "url": "https://smartaipacks.itch.io/ward-13?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Cat Who Opened A Bookshop",
+          "url": "https://bookishtroves.itch.io/the-cat-who-opened-a-bookshop?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Puerto Miau - Edición Fanzine",
+          "url": "https://octorebel.itch.io/puerto-miau-fanzine?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Reaching Apoapsis - Issue 1",
+          "url": "https://hearthvalley.itch.io/reaching-apoapsis-issue-1?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Traumatarium: RelicHunter Print ‘n’ Play",
+          "url": "https://horatiunyc.itch.io/traumatarium-relichunter-print-n-play?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Traumatarium: Deckulus Print ‘n’ Play",
+          "url": "https://horatiunyc.itch.io/traumatarium-deckulus-print-n-play?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Post-Apocalyptic Tables - 100 Vehicle Modifications for Survival and Wastelands Settings",
+          "url": "https://www.drivethrurpg.com/product/602680/PostApocalyptic-Tables--100-Vehicle-Modifications-for-Survival-and-Wastelands-Settings?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Things the River Brought Back: Folk Horror d100",
+          "url": "https://www.drivethrurpg.com/product/602541/100-Things-the-River-Brought-Back-Folk-Horror-d100?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Cursed River Relics: d100 Tables (System-Agnostic)",
+          "url": "https://www.drivethrurpg.com/product/602590/100-Cursed-River-Relics-d100-Tables-SystemAgnostic?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        }
       ]
     },
     {
-      "title": "Quisicosas 11日选读：吸血鬼对话与日记提示",
+      "title": "Quisicosas 11日汇总：29项叙事游戏、体育、战争与辅助工具导览",
       "source": "Substack · Quisicosas",
       "category": "游戏机制与产品设计",
       "published": "2026-12-12",
       "url": "https://quisicosas.substack.com/p/quisicosas-del-11122026",
       "points": [
-        "《The Vampire Prisoner》让玩家扮演遇到被某种权威拘束的吸血鬼的普通人，通过一系列对话了解对方、结盟、试探或背叛。权威与外部力量会闯入两者关系，制造新的限制与机会，故事不只依赖连续独白。",
-        "玩家用d6与d10生成半随机提示，把当前提示、拼贴图像和此前记录组合成对话或行动；过程中列出可能结局，例如吸血鬼逃脱、牺牲主角或被毁灭。规则因此把“看见可能的结局”与“仍要经历不可完全控制的过程”放在一起。",
-        "公开介绍称约320页、400多条提示，并允许多人变体；不需要先玩《Thousand Year Old Vampire》。页数和提示量表示可供组合的素材，不等于每局必须全部阅读；本期是已有作品的导览，未试玩完整规则。"
+        "本期共29项产品与资源，itch.io 17项、DriveThruRPG 12项；《The Vampire Prisoner》只是其中一项，文章还覆盖日记叙事、地城工具、实体弹射、体育规则、战争游戏、科幻交易及随机表，并非围绕吸血鬼对话机制写成的专题。",
+        "叙事方向包括《The Vampire Prisoner》《Twelve Letters Before Christmas》《Little Wings Sanctuary》等；其他方向出现Flick & Loot印玩弹射游戏、DICEBALL Advanced规则书、Bridge at dawn单人战争游戏，以及Interstellar Trading单人沙盒RPG。文章将这些不同类型并列，供读者按兴趣进入产品页。",
+        "Graverobber Oracle Deck、The Lantern Delve、Loner明信片规则、单人RPG入门指南及d100表承担工具或学习入口的作用，应与完整游戏区别。摘要只概括本期覆盖面与代表条目，不宣称逐一试玩；原文可查看完整29项及产品入口。"
+      ],
+      "roundup_count": 29,
+      "roundup_inventory": [
+        {
+          "title": "The Vampire Prisoner",
+          "url": "https://timhutchings.itch.io/the-vampire-prisoner?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Graverobber Oracle Deck",
+          "url": "https://mostwretchedcritter.itch.io/graverobber-oracle?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Ferry for Folded Islands",
+          "url": "https://everymade.itch.io/the-ferry-for-folded-islands?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Lantern Delve: Solo Dungeon Crawl Kit (5E Compatible)",
+          "url": "https://marigoldgrid.itch.io/lantern-delve?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Lantern Witch of Thistledown: Cozy Witch Mystery Solo Journaling Game",
+          "url": "https://marigoldgrid.itch.io/lantern-witch-of-thistledown?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Flick & Loot: Cozy Dungeon — Print & Play Flicking Game",
+          "url": "https://dungeonhunter.itch.io/flick-and-loot-cozy-dungeon?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Iron Tide",
+          "url": "https://belmonth.itch.io/iron-tide?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Mugwort & Garlic",
+          "url": "https://illo0702.itch.io/mugwort-and-garlic?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Twelve Letters Before Christmas",
+          "url": "https://samuelcreek.itch.io/twelve-letters-before-christmas?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "DICEBALL Advanced - Rulebook",
+          "url": "https://diceballgames.itch.io/diceball-advanced?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Observatory’s Empty Cabinet",
+          "url": "https://quiet-engine.itch.io/the-observatorys-empty-cabinet?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Little Wings Sanctuary",
+          "url": "https://seventhmeadowgames.itch.io/little-wings-sanctuary?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Wandering Merchant",
+          "url": "https://seventhmeadowgames.itch.io/the-wandering-merchant?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Flesh & Chrome",
+          "url": "https://kendric2000.itch.io/fleshandchrome?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "BURN NOTICE",
+          "url": "https://fudgeddiceroll.itch.io/burn-notice?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Flip ‘Dem Bones",
+          "url": "https://kdonaldson.itch.io/flip-dem-bones?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Collegiate",
+          "url": "https://caldorian.itch.io/collegiate?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "GBLN",
+          "url": "https://www.drivethrurpg.com/product/602737/GBLN]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Wasteland Remains - for post apo rpgs",
+          "url": "https://www.drivethrurpg.com/product/591612/100-Wasteland-Remains--for-post-apo-rpgs]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Loner 4e: Postcard Rules",
+          "url": "https://www.drivethrurpg.com/product/602930/Loner-4e-Postcard-Rules]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Misbehave",
+          "url": "https://www.drivethrurpg.com/product/602846/Misbehave?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Antwars 2 The Wasp Invasion",
+          "url": "https://www.drivethrurpg.com/product/602859/Antwars-2-The-Wasp-Invasion]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Bridge at dawn solo wargame",
+          "url": "https://www.drivethrurpg.com/product/602740/Bridge-at-dawn-solo-wargame]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Forgotten Shrine Omens: d100 Tables (System-Agnostic)",
+          "url": "https://www.drivethrurpg.com/product/602881/100-Forgotten-Shrine-Omens-d100-Tables-SystemAgnostic]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Micro Mars: A Print-and-Play Roll & Write Game",
+          "url": "https://www.drivethrurpg.com/product/602703/Micro-Mars-A-PrintandPlay-Roll--Write-Game]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Your First Solo Adventure - a Beginner’s Guide to Solo Roleplaying",
+          "url": "https://www.drivethrurpg.com/product/591598/Your-First-Solo-Adventure--a-Beginners-Guide-to-Solo-Roleplaying]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Interstellar Trading: A solo sandbox rpg",
+          "url": "https://www.drivethrurpg.com/product/589301/Interstellar-Trading-A-solo-sandbox-rpg]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Magic8",
+          "url": "https://www.drivethrurpg.com/product/593440/Magic8]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 King’s Court Events",
+          "url": "https://www.drivethrurpg.com/product/594228/100-Kings-Court-Events]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        }
       ]
     },
     {
-      "title": "Quisicosas 12日选读：街机闯关转化为单人桌面流程",
+      "title": "Quisicosas 12日汇总：24项同人、战争、推理与纸面游戏资源导览",
       "source": "Substack · Quisicosas",
       "category": "游戏机制与产品设计",
       "published": "2026-12-12",
       "url": "https://quisicosas.substack.com/p/quisicosas-del-12122026",
       "points": [
-        "免费非官方《Golden Axe》单人桌游把街机流程变成六个依次推进的阶段。玩家选六位英雄之一，每位有武器、天赋、法术及药水数量；用遭遇表生成场景，描述行动并对抗危险，随后掷出5或6才填一格阶段进度圈，填满后进入Boss战。",
-        "阶段越往后进度圈越大，推进所需场景增加；药水可一次清除敌群，骑乘野兽、应付盗贼和唯一续关机会形成资源取舍，最后记录得分再挑战。它不是还原实时动作，而是用“场景压力→有限资源→阶段门槛”保存闯关节奏。",
-        "完整内容压在两张规则／阶段纸上，使用d6与纸笔，降低准备成本。导览明确说明这是基于Dominus规则的免费、非营利同人项目，SEGA未参与或背书；本条依据简介，不是对完整游戏的试玩结论。"
+        "本期列24项产品与资源：itch.io 17项、DriveThruRPG 7项。免费《Golden Axe》同人桌游只是开头，后续还包括空间战争、案件推理、冬季日记、科幻题材、印玩roll-and-write，以及酒馆、城市场景和民俗恐怖随机表。",
+        "《Golden Axe》将六阶段街机闯关转为单人骰表与Boss流程；《Pocket Assembled Armada》用真实硬币组舰队，面额作为预算、摆放影响舰体和射线，走的是实体空间战争路线。《The Snowbound Inn》提供免费冬季推理入口，《Twelve Nights at Frostlight Post》则属于冬夜日记方向，不能把整期概括成一种闯关机制。",
+        "其余条目包括《The Kraken》印玩roll-and-write、Elden Saga及多种故事钩子／d100资源。文章的共同点是小体量独立游戏与辅助材料的发现，而非统一玩法或质量判断；Golden Axe仍须注明非官方同人性质。原文可查看完整24项及产品入口。"
+      ],
+      "roundup_count": 24,
+      "roundup_inventory": [
+        {
+          "title": "Golden Axe: A Solo Tabletop Fan Game",
+          "url": "https://belmonth.itch.io/golden-axe?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Pocket Assembled Armada",
+          "url": "https://nqkjj.itch.io/pocket-assembled-armada?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Crossroads Tavern: Random Tables for Inns, Patrons, Rumors & Trouble",
+          "url": "https://eightlanesco.itch.io/crossroads-tavern?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Secrets of the Glasshouse",
+          "url": "https://casecrackerai.itch.io/secrets-glasshouse?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Midnight Manuscript",
+          "url": "https://casecrackerai.itch.io/the-midnight?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Last Train to Ashford",
+          "url": "https://casecrackerai.itch.io/the-last-train?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "From the Wings",
+          "url": "https://lilithsrpgs.itch.io/from-the-wings?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Misrouted Seal",
+          "url": "https://arrivingincorrectly.itch.io/the-misrouted-seal?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "TOWN 404: The Missing Hour",
+          "url": "https://town404.itch.io/the-missing-hour?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Missing Lot Card",
+          "url": "https://pip-and-ink.itch.io/the-missing-lot-card?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "The Snowbound Inn: Free Printable Winter Mystery",
+          "url": "https://airtightmysteries.itch.io/the-snowbound-inn?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Iron Cube",
+          "url": "https://mexitechie.itch.io/iron-cube?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Pequeña Librería Errante",
+          "url": "https://charly-dmoax.itch.io/pequena-librera-errante?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Harbor Thread",
+          "url": "https://florinfieldkits.itch.io/harbor-thread?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "NEON PROTOCOL: Last Signal + Tower Run (BETA)",
+          "url": "https://lennaad.itch.io/neon-protocol?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Twelve Nights at Frostlight Post: A Cozy Winter Solo Journaling Game",
+          "url": "https://marigoldgrid.itch.io/twelve-nights-at-frostlight-post?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Leylines",
+          "url": "https://deep-dark-games.itch.io/leylines?ac=PiK83u9Gch",
+          "platform": "itch.io"
+        },
+        {
+          "title": "Big A** Book of Hooks - Black Sites Edition",
+          "url": "https://www.drivethrurpg.com/product/603074/Big-A-Book-of-Hooks--Black-Sites-Edition]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "The Kraken: A Print-and-Play Roll & Write Game",
+          "url": "https://www.drivethrurpg.com/product/603030/The-Kraken-A-PrintandPlay-Roll--Write-Game]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "Elden Saga",
+          "url": "https://www.drivethrurpg.com/product/602889/Elden-Saga]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Undercity Encounters - Solo Edition",
+          "url": "https://www.drivethrurpg.com/product/603023/100-Undercity-Encounters--Solo-Edition]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Wet Market Stench Sources: d100 Tables (System-Agnostic)",
+          "url": "https://www.drivethrurpg.com/product/603010/100-Wet-Market-Stench-Sources-d100-Tables-SystemAgnostic]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "D100 Urban Fantasy Supernatural Rumors",
+          "url": "https://www.drivethrurpg.com/product/593342/D100-Urban-Fantasy-Supernatural-Rumors]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        },
+        {
+          "title": "100 Forgotten Places: Folk Horror d100",
+          "url": "https://www.drivethrurpg.com/product/594363/100-Forgotten-Places-Folk-Horror-d100]]?affiliate_id=726626",
+          "platform": "DriveThruRPG"
+        }
       ]
     },
     {
@@ -553,6 +1342,42 @@
         "神代类卡牌“An Irresistible Pull”的技能“Inventions That See The Sunlight”在四级时同时恢复500生命，并提供持续5秒的100%加分。一个触发兼顾容错和成绩，区别于只看外观或只堆加分的卡牌选择。",
         "固定的加分窗口意味着收益还与触发时的谱面内容有关；生命恢复则服务玩家继续完成演奏。这里属于技能结构解读，未计算具体谱面、编队或触发覆盖率，因此不能直接给出“最优卡”排名。",
         "条目另列两段附属故事及成长展示，数值能力与角色叙事共同构成收藏价值。当前仅读取12月11日创建的固定条目，不补写故事剧情，也不将单卡资料误称为一场完整活动。"
+      ]
+    },
+    {
+      "title": "《星之卡比》系列完整导览：17组平台冒险与8款衍生作的机制、关卡和入门取舍",
+      "source": "Substack · Dego Talks Game Design",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-12",
+      "url": "https://degonyte.substack.com/p/a-full-guide-to-kirby",
+      "points": [
+        "这是一篇系列综合导览，不是单款游戏评测：正文按17组平台冒险展开，重制／强化版并入对应组，再简述8款作者玩过的非平台衍生作；并未穷尽全部衍生游戏。作者以Essential、Good choice、Leave it for later、Lowest priority四档评价新手入口与系列代表性，另注明发行版本和可玩渠道。评价属于作者个人体验，不是官方设计结论。",
+        "早期作品建立低门槛与可表达的动作：《Dream Land》以精确操控、漂浮和较充裕生命降低平台跳跃惩罚，但只有吸入后吐出，没有复制能力；《Adventure》引入25种复制能力，受击后仍有机会取回，使招式成为持续使用的玩法选择，而非短暂强化。《Dream Land 2》增加三种动物同伴及能力变化，但作者批评尖刺窄道、敌人配置和自动卷轴常把挑战推向反复试错。",
+        "系列也通过不同结构试验内容组织：《Super Star／Ultra》将短冒险、竞速吃食、探索寻宝和Boss连战放在一套合集里，为后续作品提供可扩展原型；《Dream Land 3》增加至六种动物同伴与关卡支线，却把真结局接到不够清楚的任务要求，作者认为容易造成被迫重访。《Kirby 64》用两种复制能力组合出新技能，但作者认为较慢移动与较简单路线限制了组合机制的发挥，因此并未把人气等同于最好的新手入口。",
+        "探索与资源管理改变熟悉的横版流程：《Amazing Mirror》把八块镜片分散到互联、非线性世界，另外三只卡比可由AI或其他玩家控制；难点更多是导航与找路，反复经过刷新的敌人也可能形成疲劳。《Squeak Squad》在线性关卡中用宝箱加入探索挑战，并允许将回复物与能力存入胃部，带来轻量库存管理；不过收齐特殊大宝箱才能进最终世界的条件告知过晚，会造成返工。",
+        "触控分支改变的是玩家输入与挑战来源：《Canvas Curse》让玩家画线引导球状卡比，失去常规漂浮与强力招式后，动量和路线规划成为主要难点；《Rainbow Curse》以更长、更复杂关卡、载具变身和黏土风格扩展这一方案，但玩家注意力集中在控制器小屏，削弱了电视端美术展示。《Mass Attack》则用触笔指挥最多十只小卡比，以群体调度和解谜代替常规单角色平台动作；其最终区域同样依赖每关彩虹奖章，作者认为应提前说明。",
+        "低惩罚不等于没有目标：《Epic Yarn／Extra Epic Yarn》取消死亡，受伤改为损失收集珠子和关卡得分，风险转到成绩保全；毛线形变和坦克、潜艇等转换支撑场景互动，但作者认为不少关卡解法单一，更适合低龄初学者。相较之下，《Return to Dream Land／Deluxe》提供传统能力与Boss设计，Deluxe又加入小游戏及约两小时、采用不同招式的Magolor后日谈；《Triple Deluxe》借前后景切换改变关卡路径，另以格斗、节奏小游戏和Dedede冒险扩展通关后内容。",
+        "主题、美术与机制可以共同服务关卡：《Planet Robobot》在传统横版中穿插机甲，既提供强大破坏力，也改变解谜和通行方式；机械侵入自然的场景、企业反派与科技主题相互呼应，是作者高度推荐的原因。《Star Allies》可招募最多三名伙伴，通过特定能力组合解谜，并偏重多人合作；作者尤其肯定更新后的Guest Star模式，以接近40种角色招式重跑压缩流程，把角色学习与短时重玩接在一起，而非只评价初版主线。",
+        "《Forgotten Land》将复制能力与战斗带到真正3D空间，以荒废世界统一不同区域，再通过Mouthful Mode吸附汽车、自动售货机等物件，局部改变移动与互动方式。作者肯定Switch 2版本的60帧和Star-Crossed World重编关卡／Boss内容，将其与《Adventure》《Super Star》《Return to Dream Land Deluxe》《Planet Robobot》列为Essential。文章的推荐同时考虑设计代表性、输入习惯、难度与设备可得性，不只是按年代排序。",
+        "附录8款衍生作也各有玩法：《Dream Course》把高尔夫、战斗与聚会元素结合；《Avalanche》是对战消块，《Star Stacker》用同伴图块夹住星星计分；《Tilt ’n’ Tumble》靠体感倾斜，但作者对其操控有保留。《Battle Royale》用轻量剧情串联战斗小游戏，《Fighters 2》围绕不同复制能力格斗并提供roguelite阶梯赛；《Dream Buffet》把Gourmet Race方向转为3D竞吃，作者指出多人活跃不足限制寿命；《Air Riders》则将高速载具竞赛与Road Trip单人流程结合。作者只简评这些自己玩过的作品，不能把这一附录当作全部衍生产品目录。"
+      ],
+      "roundup_count": 25,
+      "roundup_count_note": "17组平台作品（含重制合并）+8款简述衍生作，不是25款本周新发游戏"
+    },
+    {
+      "title": "《Dandy’s World》圣诞活动：限定货币、返场角色与周期楼层组成节日循环",
+      "source": "Fandom / Game Wiki",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-09",
+      "url": "https://dandys-world-robloxhorror.fandom.com/wiki/2026_Christmas_Event",
+      "evidence_kind": "wiki_article",
+      "snapshot_url": "https://dandys-world-robloxhorror.fandom.com/wiki/2026_Christmas_Event?oldid=289675",
+      "points": [
+        "条目记载活动自2026年12月11日至2027年1月15日开放，是游戏第七次活动；Wiki于12月9日创建，本摘要以12月13日固定修订289675核对，页面创建日与游戏活动开始日分别记录。它不是只有一个新角色的公告，而是覆盖角色、敌对形态、货币、饰品、皮肤、地图、贴纸、楼层事件与卡牌的节日内容总览。",
+        "内容以回归与新增组合：Bobette、Coal、Ginger和Rudie四名节日限定Toon及其Twisted形态回归，Ornaments限定货币、圣诞大厅及Bobette’s Store共同构成活动入口。饰品栏列出Coal、Festive Lights、Peppermint Icing和Toy Kit；不同收集目标让旧玩家继续追求外观与物品，新玩家也能补齐返场内容。条目没有给出完整获取概率或经济产出表，不把未列出的价格、掉落和数值补成事实。",
+        "地图把节日内容插入原有爬层节奏：Christmas Floor和新增Seasonal Room在条目中均写为每逢第5层有50%出现机会，形成周期性遭遇节点；不能据这两个独立描述推断两种房间会同时出现。大厅由节日装饰、Tisha清理场景和商店提供过渡，Iced Over楼层事件与Frost Shield卡牌回归，使节日循环还包含环境变化和应对工具。本文未核读相关子页的同期完整规则，因此不搬用第三方导览的具体概率增幅。",
+        "外观奖励分布在多种渠道：皮肤按Bobette’s Store、Gamepasses、Holiday Quests、Toon’s Mastery与Roleplay分类，而非全部来自一个商店。所核修订明确标注Winter Morning Brusha、Holly Berry Sprout、Crystal Clean Tisha为New，另列大量Returning皮肤；贴纸也区分新增的I’ll take a gift!、I’m on my way、May I?、You can have it与返场品。应保留“新增／返场”差异，不能将返场库存都写成今年新品。",
+        "从产品组织看，限时角色和货币提供长期收集目标，周期楼层及环境事件改变局内节奏，多渠道外观则连接任务、熟练度与付费入口；这是依据Wiki内容做的结构归纳，原页没有公布参与率、留存或收入结果。条目末尾还注明这是第二次在活动启动当天发布开发日志的节日活动；导航中的未来活动红链不作为已公布玩法纳入。"
       ]
     }
   ],
@@ -624,5 +1449,7 @@
     "reason": "用户要求摘要更详细、更具体；优先补充原文规则、决策、案例、数字和适用条件，替换重复的采集说明。",
     "expanded_entries": 44,
     "limited_evidence": "第8项2027预测报告仅公开导览，保留原有信息范围，不为增加篇幅补造完整报告内容。"
-  }
+  },
+  "roundup_correction": "2026-12-14：按用户反馈重写六期Quisicosas，先说明整期类型、条目数量和范围，再列代表案例；各期清单与数量逐项核对，跨期不去重，不当作独立游戏数量。",
+  "omission_revision": "2026-12-14：45→47篇；设计主题13→15；Substack19→20、Fandom3→4；GameRefinery扩写仍计1篇；8条受限链接不计正文。"
 }
