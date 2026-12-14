@@ -10,7 +10,7 @@ from collection.collector import collect
 from common.periods import parse_date, periods, previous_week, title_for
 from common.settings import ROOT, RUNTIME, load_env, read_json, write_json
 from generation.render import render
-from generation.summarizer import summarize, validate
+from generation.summarizer import summarize, validate_detail, summary_cache_key
 
 
 def main(argv=None):
@@ -93,9 +93,8 @@ def main(argv=None):
             raise ValueError("尚未采集，请先 collect 或使用 --curated")
         entries = []
         summary_cache = RUNTIME / "summaries"
-        import hashlib
         for article in bundle["articles"]:
-            fingerprint = hashlib.sha256(json.dumps(article, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+            fingerprint = summary_cache_key(article)
             cache = summary_cache / (fingerprint + ".json")
             saved = read_json(cache)
             entry = saved["entry"] if saved is not None else summarize(article)
@@ -106,7 +105,7 @@ def main(argv=None):
         restricted_candidates = []
     seen = set()
     for entry in entries:
-        validate(entry)
+        validate_detail(entry)
         if urlsplit(entry.get("url", "")).scheme != "https" or not entry.get("source"):
             raise ValueError("摘要缺少HTTPS原文链接或来源")
         day = parse_date(entry["published"])

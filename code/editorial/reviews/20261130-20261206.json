@@ -1,0 +1,606 @@
+{
+  "period": {
+    "start": "2026-11-30",
+    "end": "2026-12-06"
+  },
+  "review_method": "公开目录、原文、RSS与Edge固定修订证据结合核实，人工中文摘要。",
+  "coverage": [
+    "根据此前用户扩展要求，收集七类来源在2026-11-30至2026-12-06的游戏相关内容，包括产品、开发、市场及游戏文化。日期按北京时间核对，数据统计期和文章发布期分开。",
+    "GameRefinery纳入1篇；DoF纳入3篇，正文公开可读，RSS解析异常不作为无内容的证据。12月4日北美发布的Century文章按其元数据换算为北京时间12月5日。",
+    "Sensor Tower纳入英文站两篇，含公开受众画像的游戏部分；韩国报告原文早于本周，其11月30日Substack导读按新的评论文章计入Substack，未重复计作Sensor Tower首发。",
+    "Game Developer纳入RSS区间内15篇，读取各原文并去除相关文章和页脚；博客界面日期可能与北京时间相差一天。播客目录最新一期在区间前，未补造新一期。",
+    "Naavik两篇通过公开RSS取得长篇正文，主文各计一条，导览和播客不拆分冒充单独阅读全文。未因页面登录界面而错误认定正文完全不可获得。",
+    "Substack覆盖已发现出版物与基线出版物的公开feed。本次不声称穷尽平台；GameDev Reports周回顾重载五篇导读，去重不另计。非游戏政治、音乐、怀旧泛论及电影美术文章排除。GameDev India feed解析失败，不能声称该出版物没有内容。",
+    "Quisicosas按每期通讯计数，规则产品介绍为选读，不声称通读全部外链或完成游戏测试；标题12月2日一期实际发布时间换算为北京时间12月3日。Null Files播客只读公开文字说明，明确标为导读。",
+    "Fandom通过Edge读取原神Wiki固定修订及条目创建记录，纳入两项新条目与一项新增关卡修订。Starlight Voyage虽11月30日开启，但条目11月4日已创建，未按新文章纳入。未遍历全部Fandom Wiki。",
+    "Fandom Long Night只用首次修订2217126；12月6日21:33 UTC修改已属北京时间12月7日，未混入。Frames修订2215820时间为11月29日22:59 UTC，属于本期11月30日。",
+    "另列5条付费或访问受限链接，不计入正文来源统计：1条付费、1条免费订阅/登录限制、3条GameSpot HTTP 403候选。GameSpot日期仅是Fandom主站导览收录日期，不伪装成原文首发日期。",
+    "仅本地生成附件和主题索引；本次未授权新一轮云文档同步、GitHub推送或机器人群发，未执行这些外部发布。"
+  ],
+  "entries": [
+    {
+      "title": "付费墙旁的五类激励广告：从临时体验到广告专属成长",
+      "source": "GameRefinery",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-03",
+      "url": "https://www.gamerefinery.com/five-rewarded-ad-placements-that-sit-right-next-to-the-paywall/",
+      "points": [
+        "文章将广告位归为五类：递进奖励链、短时高级权益、失败救援、收藏活动补给，以及随观看次数升级的专属奖励轨道。它们把广告接到既有成长和运营循环中，而非只在局外增加一次领奖。",
+        "案例包括《Dice Dreams》的连续奖励、《Empires & Puzzles》的短时VIP、《Merge Gardens》的额外步数，以及《XP Hero》的广告增益成长。次数上限、冷却和付费替代路径共同控制资源投放。",
+        "作者提醒保留付费方案的价值：广告适合提供受限体验和补充机会，不能让付费入口失去吸引力。文中属于设计案例归纳，未提供各广告位统一可比的收入提升实验。"
+      ]
+    },
+    {
+      "title": "《云顶之弈》访谈：允许玩家休息，以赛季带动回流",
+      "source": "Deconstructor of Fun",
+      "category": "开发访谈与实践",
+      "published": "2026-11-30",
+      "url": "https://www.deconstructoroffun.com/blog/why-riot-wants-you-to-put-teamfight-tactics-down",
+      "points": [
+        "Peter Whalen将《云顶之弈》定位为玩家的“第二款游戏”：不要求全年高强度在线，减少缺席负担，通过一年三个大型赛季和较短通行证，为离开后回归提供明确时点。",
+        "竞技公平与外观商业化并行；新赛季既是玩法更新，也是重新获客的发布节点。独立客户端可降低MOBA关联带来的理解门槛，核心玩法共享、区域活动与经济系统则可以本地化。",
+        "引擎迁移曾带来表现和外观制作问题，但也扩大后续创意空间。访谈强调玩法、制作工具与发行节奏相互配合，不能只靠更密集的任务制造在线压力。"
+      ]
+    },
+    {
+      "title": "《战争机器》Horde Siege拆解：合作玩法需要可感知的团队决策",
+      "source": "Deconstructor of Fun",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-01",
+      "url": "https://www.deconstructoroffun.com/blog/gears-of-war-microsofts-helldivers",
+      "points": [
+        "模式以12人、三个四人小队组织约20—30分钟的目标推进与撤离；共享复活资源、回收队友标记和撤离条件，将个人操作接入团队成败。成功撤离才能带走关键武器成长资源。",
+        "作者批评能量支出、武器成长与小队被动加成之间存在拉扯：玩家升级的主武器未必是局内最值得使用的装备，百分比增益也难以形成直观、可响应的合作时刻。",
+        "文中建议强化共享支援、特殊武器的持续成长及沟通工具。这是作者的产品评论和改进设想，不代表开发方已公布的更新计划。"
+      ]
+    },
+    {
+      "title": "Century Games休闲布局：把4X式组合投资与验证方法带入解谜",
+      "source": "Deconstructor of Fun",
+      "category": "市场洞察与运营",
+      "published": "2026-12-05",
+      "url": "https://www.deconstructoroffun.com/blog/century-games-playing-puzzle-like-its-4x",
+      "points": [
+        "文章认为Century Games将4X积累的资金、运营和资源管理经验用于休闲产品组合，通过多项目低成本软启动，再将资源集中给验证较好的方向。合成游戏的持续棋盘、订单和升级体系与其既有能力有交集。",
+        "《Tasty Travels》早期表现平缓，随后借水果合成式买量素材扩大规模。作者把它作为持续验证题材和获客入口的案例，而非仅由上线初期数据决定项目上限。",
+        "文中引用AppMagic估算及产品上线观察，讨论多款合成、分类项目的管线。4X能力能否持续迁移到休闲领域仍是作者判断，不能把相关性直接视作增长因果。"
+      ]
+    },
+    {
+      "title": "十一月全球手游榜：收入与下载回落，联动和限时内容驱动头部运营",
+      "source": "Sensor Tower",
+      "category": "市场洞察与运营",
+      "published": "2026-12-02",
+      "url": "https://sensortower.com/blog/top-10-worldwide-mobile-games-by-revenue-and-downloads-in-november-2026",
+      "points": [
+        "文章12月2日发布，统计月份为2026年11月。Sensor Tower估算全球App Store与Google Play手游内购约60亿美元，环比下降3.8%；下载约34.7亿次，环比下降4.5%。该口径不含第三方安卓商店，中国仅计iOS。",
+        "收入前列包括《Roblox》《Gossip Harbor》《MONOPOLY GO!》《Royal Match》和《王者荣耀》。文章结合节日收藏、合作活动、电竞周年及IP联动解释头部产品的运营节奏。",
+        "《Free Fire》《Block Blast!》《Roblox》《PUBG MOBILE》等进入下载前列；印度贡献约17.3%的下载。《PUBG MOBILE》的版本主题及跨品牌联动也被列为增长观察案例，榜单估算不等于开发商全部收入。"
+      ]
+    },
+    {
+      "title": "休闲与核心玩家画像：广告渠道分布需要按受众拆分",
+      "source": "Sensor Tower",
+      "category": "市场洞察与运营",
+      "published": "2026-12-01",
+      "url": "https://sensortower.com/blog/persona-showdown-report-2026-audience-insights",
+      "points": [
+        "Sensor Tower按应用使用构建43个人群分组。公开文章中的休闲玩家组偏女性与较高年龄段，核心玩家组偏男性与18—34岁；这些是平台样本画像，不宜直接套用于所有地区或单款游戏。",
+        "休闲玩家所见社交广告中Facebook占27%，约为核心玩家组的三倍；核心玩家更多接触YouTube、Instagram和TikTok。作者建议将年龄、收入与广告触达渠道结合制定获客策略。",
+        "本条仅总结公开文章可读的游戏人群比较，未将另外下载的完整受众报告视为已阅读内容。"
+      ]
+    },
+    {
+      "title": "Godot获得W4主机移植技术：授权开发者将可免费使用工具",
+      "source": "Game Developer",
+      "category": "开发访谈与实践",
+      "published": "2026-12-05",
+      "url": "https://www.gamedeveloper.com/programming/godot-foundation-can-now-do-console-porting-without-going-through-w4",
+      "points": [
+        "W4 Games向Godot Foundation捐赠主机移植技术，基金会计划向符合平台授权条件的开发者免费提供工具，首先面向PS5和Xbox Series X|S，并继续推进Nintendo Switch支持。",
+        "过渡计划于2027年启动，具体时间尚未公布。W4仍提供工程支持、咨询和定制服务；工具免费不意味着开发者可以绕过主机平台的准入与保密要求。"
+      ]
+    },
+    {
+      "title": "PlayerUnknown Productions申请破产：大型世界愿景面临收入与融资压力",
+      "source": "Game Developer",
+      "category": "市场洞察与运营",
+      "published": "2026-12-05",
+      "url": "https://www.gamedeveloper.com/business/playerunknown-productions-from-pubg-creator-brendan-greene-files-for-bankruptcy",
+      "points": [
+        "报道援引荷兰登记信息与其他媒体，称Brendan Greene创办的工作室已申请破产，业务似已停止；此前已经历裁员和重组。",
+        "团队曾以《Preface》《Prologue》逐步验证大规模生成世界，最终目标是《Artemis》。报道将低收入、融资不足和组织领导经验问题列为背景；项目可下载不等于仍会获得持续支持。"
+      ]
+    },
+    {
+      "title": "动视与Xbox收购Methodical Games，安排其开发后续《Halo》作品",
+      "source": "Game Developer",
+      "category": "市场洞察与运营",
+      "published": "2026-12-04",
+      "url": "https://www.gamedeveloper.com/business/activision-acquires-methodical-games-to-develop-next-halo-title",
+      "points": [
+        "Methodical由Epic、Respawn和Infinity Ward等团队的资深人员组成，收购价格未披露。报道援引公告称其将负责一款后续《Halo》游戏。",
+        "Methodical早先曾为开放世界生存搜集、PvPvE撤离项目融资，原项目是否继续尚不明确。此次人员和项目安排应与Xbox同期裁员、工作室剥离分别理解。"
+      ]
+    },
+    {
+      "title": "动视QA三年集体合同获批准：薪酬、加班与AI实施纳入约束",
+      "source": "Game Developer",
+      "category": "开发访谈与实践",
+      "published": "2026-12-04",
+      "url": "https://www.gamedeveloper.com/production/activision-qa-testers-win-a-victory-with-a-ratified-union-contract",
+      "points": [
+        "据CWA公告，约260名QA测试人员在两年谈判后批准三年合同，内容包括加薪、正式申诉程序及裁员后的召回权；工会称由此避免了罢工。",
+        "协议对强制加班和工作场所单方面引入AI设立保护措施，为质量保障团队的生产管理与劳动条件提供制度化安排。"
+      ]
+    },
+    {
+      "title": "Xbox调整开发与送审流程：减少概念审批，强化测试和工具支持",
+      "source": "Game Developer",
+      "category": "开发访谈与实践",
+      "published": "2026-12-04",
+      "url": "https://www.gamedeveloper.com/console/xbox-outlines-new-developer-initiatives-including-an-overhauled-review-process",
+      "points": [
+        "Xbox公布十二项开发支持调整，包括取消前置概念审批、零售机开发用途、远程工具、CLI自动化配置，以及统一开发文档入口。",
+        "技术与发行支持还涉及FSR升级、着色器优化、预编译着色器、PlayFab跨平台基础功能，以及私有Playtest和供评测者使用的一次性测试码。具体适用条件应以官方开发文档为准。"
+      ]
+    },
+    {
+      "title": "Google Pillowfort：用画布标注和对话共同迭代可玩原型",
+      "source": "Game Developer",
+      "category": "开发访谈与实践",
+      "published": "2026-12-03",
+      "url": "https://www.gamedeveloper.com/pc/google-unveils-another-experimental-ai-game-dev-tool-called-pillowfort",
+      "points": [
+        "这项实验工具以网页画布制作2D或3D游戏，允许暂停运行、圈选画面、绘图或添加标注，再通过对话修改；成品可用浏览器链接分享，或导出ZIP继续开发。",
+        "它试图解决传统原型样板代码耗时，以及纯文本生成一改就破坏现有效果的问题。报道中的数据不用于训练承诺来自Google，并非本文独立审计结论；合作方为Ustwo Studios，不能误写成《纪念碑谷》开发团队Ustwo Games。"
+      ]
+    },
+    {
+      "title": "《State of Decay 3》转由Secret Mode发行，先走PC抢先体验",
+      "source": "Game Developer",
+      "category": "市场洞察与运营",
+      "published": "2026-12-03",
+      "url": "https://www.gamedeveloper.com/business/state-of-decay-3-links-up-with-star-wars-galactic-racer-publisher-secret-mode",
+      "points": [
+        "据游戏网站公告，Undead Labs与Secret Mode合作，计划于2027年3月2日在Steam Early Access和Xbox PC Game Preview推出开发中版本；Secret Mode也接管前两作发行权。",
+        "报道区分了抢先体验与正式版的平台安排：本次EA公告未列主机版本计划，不能把正式版的Xbox、PS5目标当成EA同步上线承诺。"
+      ]
+    },
+    {
+      "title": "《MindsEye》开发商诉内容创作者：争议指控尚非裁判结论",
+      "source": "Game Developer",
+      "category": "市场洞察与运营",
+      "published": "2026-12-03",
+      "url": "https://www.gamedeveloper.com/pc/mindseye-developer-build-a-rocket-boy-reportedly-suing-youtuber-for-alleged-sabotage",
+      "points": [
+        "Game Developer转述媒体报道及当事人陈述，称Build a Rocket Boy围绕机密信息泄露和所谓破坏行为提出诉讼。有关行为是否成立尚未获得本文可确认的判决，须保留指控属性。",
+        "文章还提到工作室债务、此前“破坏活动”叙事，以及相关DLC后来被移除的更新。它反映发行失利后的公关与法律争议，不能据此认定负面评价来自有组织操纵。"
+      ]
+    },
+    {
+      "title": "媒体称Arkane Lyon出售谈判接近完成，买方与条款仍未公布",
+      "source": "Game Developer",
+      "category": "市场洞察与运营",
+      "published": "2026-12-02",
+      "url": "https://www.gamedeveloper.com/business/report-a-mysterious-buyer-is-set-to-acquire-arkane-lyon-from-xbox",
+      "points": [
+        "报道转述The Verge消息称Xbox可能将Arkane Lyon售予外部买家或现管理层；交易尚未正式公布，不能写成已经完成收购。",
+        "据报道，安排可能保障《Marvel’s Blade》继续制作及首日加入Game Pass，但IP、技术归属和共享发行支持仍有不确定性。团队独立后的持续生产能力不能仅由交易完成与否判断。"
+      ]
+    },
+    {
+      "title": "暴雪为经典游戏组建专门团队，维护存量社区与系列资产",
+      "source": "Game Developer",
+      "category": "开发访谈与实践",
+      "published": "2026-12-02",
+      "url": "https://www.gamedeveloper.com/production/blizzard-establishes-a-team-dedicated-to-managing-older-titles",
+      "points": [
+        "Holly Longdale在职责交接说明中透露，将在Franchise Development & Strategic Ventures体系内组建团队照顾旧作，提及《魔兽》《星际》《暗黑》早期作品及《风暴英雄》。",
+        "其目标包括维护、可能的迭代，以及与现有团队协作拓展系列。公告是组织与支持方向，尚不能推导为所有旧作都已有重制或大版本更新计划。"
+      ]
+    },
+    {
+      "title": "《GTA VI》原声专辑登顶：游戏音乐向主流娱乐扩散",
+      "source": "Game Developer",
+      "category": "市场洞察与运营",
+      "published": "2026-12-02",
+      "url": "https://www.gamedeveloper.com/audio/grand-theft-auto-vi-the-album-debuts-at-number-one-on-the-billboard-top-200-the-first-video-game-soundtrack-to-ever-do-so",
+      "points": [
+        "文章正文援引Billboard，称《Grand Theft Auto VI: The Album》以34首新歌登顶Billboard 200，统计周截至11月26日，折合约16.5万张美国专辑单位。网页标题中的榜单称谓与正文不一致，本条按正文表述。",
+        "明星音乐人、多个黑胶版本、广播电台与剧情关键时刻的歌曲共同构成跨媒介发行；旧歌也可能因游戏场景再次传播。原声专辑表现不能直接换算成游戏销量。"
+      ]
+    },
+    {
+      "title": "Steam暂停二月新品节，送审压力影响开发者发行窗口",
+      "source": "Game Developer",
+      "category": "市场洞察与运营",
+      "published": "2026-12-02",
+      "url": "https://www.gamedeveloper.com/pc/valve-cancels-february-2027-steam-next-fest-to-make-improvements",
+      "points": [
+        "报道援引Steamworks公告称，提交游戏和内容显著增加，Valve取消即将到来的二月新品节，并计划扩充审核人员、完善工具与首次送审流程。",
+        "依靠该活动积累愿望单的团队需要重排试玩和发行节奏；公告没有直接把增长归因于AI。文章的AI解释与Valve明确给出的审核压力原因应区分。"
+      ]
+    },
+    {
+      "title": "DromEd与ShockEd工具史：玩法语义、刺激响应系统与迭代效率",
+      "source": "Game Developer",
+      "category": "开发访谈与实践",
+      "published": "2026-12-01",
+      "url": "https://www.gamedeveloper.com/programming/behind-dromed-and-shocked-the-tools-that-made-thief-and-system-shock",
+      "points": [
+        "Marc LeBlanc回顾《神偷》《System Shock》相关工具：地形、房间和流体等笔刷不仅构建几何，也承载AI、自动地图与脚本语义；潜行所需的明暗边界推动了预烘焙光照选择。",
+        "对象属性继承和Act/React刺激响应系统让火、水、打击及状态产生可组合关系，但缺乏自动可视化反馈，需要额外工具帮助设计者理解效果。关卡编译与不可合并数据也显著限制当年的协作效率。",
+        "给工具程序员的建议是尽量复用成熟软件、提供导出和脚本能力，同时遵循现代界面习惯。此文是本周发布的历史访谈，不是新引擎功能公告。"
+      ]
+    },
+    {
+      "title": "腾讯控股工作室Yager申请破产程序，持续项目并未消除财务风险",
+      "source": "Game Developer",
+      "category": "市场洞察与运营",
+      "published": "2026-12-01",
+      "url": "https://www.gamedeveloper.com/business/german-studio-yager-files-for-bankruptcy-after-a-quarter-century",
+      "points": [
+        "Game Developer称已核实柏林法院的初步破产公告。Yager曾开发《Spec Ops: The Line》，并参与《Dune: Awakening》等项目，自2021年起由腾讯多数持股。",
+        "报道回顾《Dead Island 2》开发移交及《Hyenas》取消等经历。申请程序不应直接等同于所有项目立即终止或公司已完成清算，后续安排仍需公告确认。"
+      ]
+    },
+    {
+      "title": "Rockstar工会认可投票未通过：员工对沟通和代表方式看法分化",
+      "source": "Game Developer",
+      "category": "开发访谈与实践",
+      "published": "2026-12-01",
+      "url": "https://www.gamedeveloper.com/business/rockstar-employees-vote-against-union-recognition-with-arguments-on-both-sides",
+      "points": [
+        "报道援引投票数据，称英国相关办公室1544人参与，约75.3%反对IWGB正式认可、24.7%支持，投票率93.2%。未获认可不等于员工完全失去既有工会支持。",
+        "文章汇集员工公开陈述：有人认可现有工作环境，也有人关心组织程序、信息透明或希望继续集体沟通。个体意见不能代表全部员工，涉及此前解雇的争议仍须与该投票结果分开。"
+      ]
+    },
+    {
+      "title": "免费开放世界抓宠：不直接卖宠物，也要解决长期留存与商业化认知",
+      "source": "Naavik",
+      "category": "游戏机制与产品设计",
+      "published": "2026-11-30",
+      "url": "https://naavik.substack.com/p/chinas-creature-collector-push",
+      "points": [
+        "主文比较《洛克王国：世界》与《Aniimo》：通过通行证、月卡、外观和确保捕获的道具收费，形成“宠物可免费获取、付费购买确定性”的模式；不同平台玩家对背包空间、孵化提速和外观抽取的接受程度不同。",
+        "作者观察到两作初期规模较大，但后续活跃和收入回落；单纯增加宠物、地图及新赛季未必足以形成长期复利。《Pokémon GO》的团体战和交换被用作系统性扩展的对照，非预测两作会必然复制其增长。",
+        "数据来自第三方估算，部分仅覆盖中国iOS或特定平台，不能当作全平台审计收入。通讯另提供行业成熟度播客及融资、产品、AI工具导览，外链导览未单独计作已读全文。"
+      ]
+    },
+    {
+      "title": "AI买量素材扩容：竞争重点转向测试资金、追踪与学习闭环",
+      "source": "Naavik",
+      "category": "市场洞察与运营",
+      "published": "2026-12-05",
+      "url": "https://naavik.substack.com/p/the-future-of-ua-creatives-in-mobile",
+      "points": [
+        "Naavik观察全球收入前200手游素材：2026年第三季度新观察到约45.1万条视频，约为2024年同期2.5倍。文章把扩容区分为新概念、成熟概念迭代、跨语言及格式改编；素材数量增长不能直接证明其中AI使用比例。",
+        "更多素材会争夺有限测试预算。案例强调先明确实验问题、给概念足够曝光，再决定哪些继续生产；轻量原型筛选和每周复盘可避免只增加产量、没有增加有效学习。",
+        "稳定的素材ID、概念标签、渠道和下游留存收入关联，是自动报告与AI分析的基础。文中的ROAS等改善来自各案例提供者，不能视为所有游戏采用AI后都会实现的收益。"
+      ]
+    },
+    {
+      "title": "MENA-3市场导读：增长预测之外，本地化优先级也在分化",
+      "source": "Substack · GameDev Reports",
+      "category": "市场洞察与运营",
+      "published": "2026-12-05",
+      "url": "https://gamedevreports.substack.com/p/niko-partners-mena-3-gaming-market",
+      "points": [
+        "文章转述Niko Partners对埃及、沙特和阿联酋的研究，预计2026年游戏收入23.1亿美元、同比增长7.8%。这是模型预测，覆盖MENA-3三国，不代表整个中东及北非。",
+        "调查显示平均每周游戏时间约12小时；选择游戏时，服务器与连接质量、宗教价值兼容及角色呈现的重要性高于单纯阿拉伯语翻译。保留高消费人群是文中提出的增长方向之一。",
+        "文章提醒预测与六月模型一致，不能把12月的新导读当作所有基础预测刚刚更新；行为数据来自调查，也有样本及定义边界。"
+      ]
+    },
+    {
+      "title": "Steam合作玩家调查：熟人小队的时间比低价更稀缺",
+      "source": "Substack · GameDev Reports",
+      "category": "市场洞察与运营",
+      "published": "2026-12-03",
+      "url": "https://gamedevreports.substack.com/p/gamediscoverco-how-steam-fans-play",
+      "points": [
+        "文章转述2026年10月超过5500名Steam玩家调查，约68.6%受访者玩在线合作，约八成合作玩家主要与认识的人一起玩。样本偏向积极购入游戏和关注赠送活动的用户，不能外推为全部Steam玩家比例。",
+        "低价有利于整组购入，但能否协调时间、说服朋友换游戏更关键。许多小队长期围绕三四款作品轮换，新作还要与持续更新的免费游戏和已有合作游戏竞争。"
+      ]
+    },
+    {
+      "title": "主机出货预测：硬件涨价与内容节奏抑制换机需求",
+      "source": "Substack · GameDev Reports",
+      "category": "市场洞察与运营",
+      "published": "2026-12-01",
+      "url": "https://gamedevreports.substack.com/p/s-and-p-global-market-intelligence-0d1",
+      "points": [
+        "文章整理S&P Kagan预测，2026年三大厂商家用主机出货约3390万台、同比下降19.5%，2027年可能继续回落。模型最初形成于七月，另纳入十一月整理的第三季度数据。",
+        "分析将存储和内存成本、设备定价、机龄及缺乏带动整机购买的大作列为约束；即使大作拉动短期需求，高价也可能削弱作用。",
+        "此处是出货量而非零售销量；Xbox数据含分析师推算。后续主机发布时间、定价和到2030年的规模均为模型假设，不能写成厂商已确认计划。"
+      ]
+    },
+    {
+      "title": "Games and Numbers：GTA大作发布与中小产品里程碑并列观察",
+      "source": "Substack · GameDev Reports",
+      "category": "市场洞察与运营",
+      "published": "2026-12-01",
+      "url": "https://gamedevreports.substack.com/p/games-and-numbers-november-19-december",
+      "points": [
+        "本期整理11月19日至12月1日公开消息，集中记录《GTA VI》发布后的销售、游玩与直播数据。文章同时区分Rockstar、Sony公开数据和Alinea等机构估算；估算首周数字不等于Take-Two正式披露。",
+        "其他案例包括《Tiny Bookshop》《Queen’s Domain》《Ratatan》等销售里程碑，以及《MONOPOLY GO!》累计付费和《Monster Hunter Outlanders》首月内购估算。它们对应不同上线时间、平台和收入口径，不宜直接排名比较。"
+      ]
+    },
+    {
+      "title": "韩国游戏市场再解读：MMORPG承压，合成与放置增长",
+      "source": "Substack · GameDev Reports",
+      "category": "市场洞察与运营",
+      "published": "2026-11-30",
+      "url": "https://gamedevreports.substack.com/p/sensor-tower-south-koreas-gaming",
+      "points": [
+        "这是11月30日发布的Sensor Tower报告导读，基础统计主要覆盖2025年10月至2026年9月，原报告并非本周首次发布。转述韩国手游下载约3.9亿、内购约49亿美元，后者同比约降7%。",
+        "MMORPG下降的同时，放置RPG与二合一合成的收入表现较好；韩国产品海外增长和混合休闲广告商业化也被列为观察重点。活动复用、互相关联的资源和连续签到体现高密度LiveOps设计。",
+        "文中明确移动内购不含第三方安卓商店、广告及D2C；PC主机部分亦有不同口径。作者还指出部分估计与官方销量不一致，因此不能将供应商估算与财报数字混用。"
+      ]
+    },
+    {
+      "title": "24天桌游设计练习：从规则学习走向测试与投稿准备",
+      "source": "Substack · Pam Walls Game Design",
+      "category": "开发访谈与实践",
+      "published": "2026-12-02",
+      "url": "https://pamwallsgamedesign.substack.com/p/24-days-of-board-game-design",
+      "points": [
+        "作者用每日一项的小任务串联设计训练：体验陌生机制、绘制决策树、混合两款游戏的核心想法、短时主题发散，以及为目标玩家建立画像。",
+        "练习也包括寻找测试聚会、分析规则书、制作一句话卖点与投稿材料，并研究适合的出版商。它把学习、原型、反馈和市场表达放在同一流程中，而非只积累创意。"
+      ]
+    },
+    {
+      "title": "新品节停办评论：审核与发现问题不能只用AI解释",
+      "source": "Substack · OldManGaming",
+      "category": "市场洞察与运营",
+      "published": "2026-12-02",
+      "url": "https://oldmngaming.substack.com/p/steam-cancelled-februarys-next-fest",
+      "points": [
+        "作者认为Steam的开放入驻、评论、愿望单和社区工具共同构成优势，但持续增长的提交量已经使审核和发现承压；新品节原有问题并不完全由生成式AI引起。",
+        "文章主张借助开发者与社区共同改善活动，而非只暂停一届。这是个人政策建议，不是Valve已采用方案；文中引用的AI使用比例取决于开发者披露及样本。"
+      ]
+    },
+    {
+      "title": "《Dispatch》第二季无障碍愿望清单：保留选择权，而非替玩家自动选择",
+      "source": "Substack · Majestic Accessibility",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-05",
+      "url": "https://majesticaccessibility.substack.com/p/dispatch-season-2-accessibility-and",
+      "points": [
+        "作者肯定首季方向键操作、可移除QTE、界面字号和失败后故事仍能推进等选项，同时指出放大字体排版、高对比度、黑客小游戏速度及选项倒计时仍有障碍。",
+        "建议提供取消选择时限、无惩罚跳过部分小游戏、音频描述与读屏等选项，并准确说明不同平台的内容开关。她认为可访问的互动应保留玩家决策权，不能仅靠自动播放代替参与。",
+        "以上属于作者个人体验和续作建议，不代表第二季已确认实现这些功能。"
+      ]
+    },
+    {
+      "title": "卡比实体版定价评论：转售、下载依赖与无障碍试错成本",
+      "source": "Substack · Majestic Accessibility",
+      "category": "市场洞察与运营",
+      "published": "2026-12-04",
+      "url": "https://majesticaccessibility.substack.com/p/the-environmental-injustice-and-disability",
+      "points": [
+        "作者围绕《Kirby and The World Beyond》的Game-Key Card发行讨论，担忧卡片依赖下载服务而缺少完整游戏数据，削弱长期保存价值；这属于对发行方式的评论。",
+        "文中把实体版高于数字版的价差与无障碍风险联系起来：无法事先确认自己能否操作、又难以退款的玩家，可能依赖实体转售来回收支出。作者建议降低价差或改善退款体验，并未证明所有残障玩家都有相同需求。"
+      ]
+    },
+    {
+      "title": "Gamathon Kenya回顾：开发者商业能力与女性从业者网络",
+      "source": "Substack · Africacomicade",
+      "category": "开发访谈与实践",
+      "published": "2026-12-01",
+      "url": "https://africacomicade.substack.com/p/thank-you-kenya",
+      "points": [
+        "主办方回顾肯尼亚活动中的论坛、行业圆桌、纪录片放映和Women in Games午餐会，关注本地团队的产品定位、商业成熟度和可持续经营讨论。",
+        "女性从业者交流集中在领导力、职业发展、困难环境中的支持与为他人创造机会。文章属于社区活动观察，不能据此推算肯尼亚游戏市场收入或工作室整体增长率。"
+      ]
+    },
+    {
+      "title": "《GTA VI》进行中体验：生活细节、探索线索与叙事节奏",
+      "source": "Substack · 1UP Vault",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-05",
+      "url": "https://1upvault.substack.com/p/impressions-grand-theft-auto-vi",
+      "points": [
+        "作者处于第二章，认为人物关系与关键剧情配乐增强情感投入，钓鱼、潜水、动物观察及日常活动让开放世界更像可长期停留的生活空间。",
+        "环境海报、社交应用线索和偶遇可引出支线，强化主动探索；但作者仍对枪械瞄准手感不满。本文是尚未通关的个人体验，不是完整评测，其销售与评分讨论也不当作独立核实的数据。"
+      ]
+    },
+    {
+      "title": "电子游戏史续篇：从电视游戏原型到任天堂掌机灵感",
+      "source": "Substack · 1UP Vault",
+      "category": "开发访谈与实践",
+      "published": "2026-12-02",
+      "url": "https://1upvault.substack.com/p/the-history-of-video-games-the-new",
+      "points": [
+        "文章以横井军平观察通勤者使用计算器为引子，回顾任天堂从纸牌、玩具走向Game & Watch的路径，也介绍Ralph Baer的电视游戏原型与Magnavox Odyssey商业化。",
+        "核心线索是日常使用场景、现成显示技术及发行选择如何共同塑造游戏设备；文章属于本周发表的历史概览，不能把其中早期事件当作本周新闻或无争议的完整行业史。"
+      ]
+    },
+    {
+      "title": "《生化危机》剧集回看：改编受众定位与游戏辨识度的张力",
+      "source": "Substack · Aging Gamefully",
+      "category": "市场洞察与运营",
+      "published": "2026-12-01",
+      "url": "https://aginggamefully.substack.com/p/the-best-resident-evil-show-nobody",
+      "points": [
+        "作者重新评价2022年Netflix剧集，认为首集的青少年戏剧包装掩盖了后续较强的病毒、生化怪物和游戏世界观元素，导致核心玩家难以在开头形成期待。",
+        "评论将Wesker表演、双时间线和游戏桥段还原视为亮点，也承认节奏、定位与制作折衷的问题。这是旧作改编的个人回顾，包含剧透，不代表新一季公告或官方受众研究。"
+      ]
+    },
+    {
+      "title": "Gies Weekly行业导览：新品节、合作PvE与存量游戏回流",
+      "source": "Substack · Gies Weekly",
+      "category": "市场洞察与运营",
+      "published": "2026-12-04",
+      "url": "https://giesweekly.substack.com/p/valve-cancels-februarys-steam-next",
+      "points": [
+        "本期导览聚合Steam新品节取消、Arkane未来安排，以及《ARC Raiders》PvE条件、《Call of Duty》PvE内容和《Fortnite》视角变化等报道。",
+        "另关注《风暴英雄》后续设计与《GTA VI》对其他服务型游戏注意力的影响。这里总结的是通讯选题和外链导览，未把每个链接视为已独立阅读全文或已核实的正式公告。"
+      ]
+    },
+    {
+      "title": "播客导读：Gary OPA Bowser与复古计算、主机改造文化",
+      "source": "Substack · Null Files",
+      "category": "开发访谈与实践",
+      "published": "2026-12-04",
+      "url": "https://nullfiles.substack.com/p/uncstack-with-gary-opa-bowser-and",
+      "points": [
+        "公开节目说明介绍嘉宾的早期TI计算机维修与改造经历，并覆盖网吧动机及2000—2010年代主机改造文化。此处仅根据文字简介提供选听线索，未收听音频，未推导访谈中的具体观点。"
+      ],
+      "evidence_kind": "curated_card"
+    },
+    {
+      "title": "Quisicosas 30日选读：Blaseball式单人棒球叙事",
+      "source": "Substack · Quisicosas",
+      "category": "游戏机制与产品设计",
+      "published": "2026-11-30",
+      "url": "https://quisicosas.substack.com/p/quisicosas-del-30112026",
+      "points": [
+        "《The Pitch Is Up And The Sun Is Gone》以d66事件表模拟比赛，并让玩家投入投票资源影响赛季后的规则变化。球员死亡和初代球员离队会触发队伍终结，将统计模拟、球迷情感和规则不稳定结合。",
+        "本条为当期itch.io与DriveThruRPG桌面／纸面游戏导览选读，每期按一条计数；导览发布日不等于游戏首次发售日，未购买完整规则或开展实机评测。"
+      ]
+    },
+    {
+      "title": "Quisicosas 01日选读：三骰村庄规划",
+      "source": "Substack · Quisicosas",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-01",
+      "url": "https://quisicosas.substack.com/p/quisicosas-del-01122026",
+      "points": [
+        "《Persimmon Village》在6×6格、20轮中用三个骰子分别决定建筑与行列；不同建筑按邻接、成群、供水或边缘位置计分。作者声明平衡来自电脑模拟、尚未经真实桌面测试，不能把模拟结果当作实测体验。",
+        "本条为当期itch.io与DriveThruRPG桌面／纸面游戏导览选读，每期按一条计数；导览发布日不等于游戏首次发售日，未购买完整规则或开展实机评测。"
+      ]
+    },
+    {
+      "title": "Quisicosas 02日选读：可编程骰表与地铁书游",
+      "source": "Substack · Quisicosas",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-03",
+      "url": "https://quisicosas.substack.com/p/quisicosas-del-02122026",
+      "points": [
+        "《purpose.build》先通过六角地图路线建立自己的d12行动表，再用掷骰处理威胁；《The Last Train on Line 2》用编号段落、四项状态和多个结局，把地铁探索组织为短时单人书游。",
+        "本条为当期itch.io与DriveThruRPG桌面／纸面游戏导览选读，每期按一条计数；导览发布日不等于游戏首次发售日，未购买完整规则或开展实机评测。"
+      ]
+    },
+    {
+      "title": "Quisicosas 03日选读：有引导的单人幻想冒险",
+      "source": "Substack · Quisicosas",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-03",
+      "url": "https://quisicosas.substack.com/p/quisicosas-del-03122026",
+      "points": [
+        "《MOSSVEIL》围绕女巫解决地方危机与最终契约抉择展开；《THE TRUCE WE CARRY》以敌对两国同行者、关系变化、誓言和阶段事件塑造旅程。两者强调一枚d6即可推进、日记记录可选。",
+        "本条为当期itch.io与DriveThruRPG桌面／纸面游戏导览选读，每期按一条计数；导览发布日不等于游戏首次发售日，未购买完整规则或开展实机评测。"
+      ]
+    },
+    {
+      "title": "Quisicosas 04日选读：带着战利品回家与灯火资源管理",
+      "source": "Substack · Quisicosas",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-04",
+      "url": "https://quisicosas.substack.com/p/quisicosas-del-04122026",
+      "points": [
+        "《The Gods Laugh At Your Spoils Expanded》把冒险重点放在携带财富穿越荒野并安全归家；《Whispers in the Lantern》通过油量、理智、道路事件和休息决策，将黑暗环境转化为资源压力。",
+        "本条为当期itch.io与DriveThruRPG桌面／纸面游戏导览选读，每期按一条计数；导览发布日不等于游戏首次发售日，未购买完整规则或开展实机评测。"
+      ]
+    },
+    {
+      "title": "Quisicosas 05日选读：演化场景与纸牌海盗冒险",
+      "source": "Substack · Quisicosas",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-05",
+      "url": "https://quisicosas.substack.com/p/quisicosas-del-05122026",
+      "points": [
+        "本期介绍《Mythic Magazine》72期的循环场景演化与挽救乏味冒险建议；《Pirate Stuff》将二十一点改造为航海探索、交易和追捕系统，还需要处理船员饥饿与叛变，并支持可选双人合作。",
+        "本条为当期itch.io与DriveThruRPG桌面／纸面游戏导览选读，每期按一条计数；导览发布日不等于游戏首次发售日，未购买完整规则或开展实机评测。"
+      ]
+    },
+    {
+      "title": "Quisicosas 06日选读：城市声音记录与人生轨迹",
+      "source": "Substack · Quisicosas",
+      "category": "游戏机制与产品设计",
+      "published": "2026-12-06",
+      "url": "https://quisicosas.substack.com/p/quisicosas-del-06122026",
+      "points": [
+        "《The Sound Census》让城市录音者在倾听与介入间决策，走向三个结局；《A SAMURAI’S LIFE》将年龄推进、职业、家庭、俸禄与荣誉转化为短局人生路线和终局评分。",
+        "本条为当期itch.io与DriveThruRPG桌面／纸面游戏导览选读，每期按一条计数；导览发布日不等于游戏首次发售日，未购买完整规则或开展实机评测。"
+      ]
+    },
+    {
+      "title": "《长夜》网页活动：保底收集与每日交换促进回访",
+      "category": "游戏机制与产品设计",
+      "source": "Fandom · Genshin Impact Wiki",
+      "published": "2026-12-04",
+      "url": "https://genshin-impact.fandom.com/wiki/Long_Night?oldid=2217126",
+      "evidence_kind": "wiki_article",
+      "points": [
+        "活动通过登录、游戏内任务及分享等获得七种随机剪影；连续出现重复后提供未拥有剪影的保障，减轻纯随机收集的挫败感。",
+        "玩家可以点亮图鉴并每日接收一次他人赠送，把单人收集接入轻量社交。采用12月4日首次修订，避免将下周修改的奖励数值混入本期。"
+      ]
+    },
+    {
+      "title": "《厉影定格录》新增拍摄关卡：任务进度、场景与角色能力组合",
+      "category": "游戏机制与产品设计",
+      "source": "Fandom · Genshin Impact Wiki",
+      "published": "2026-11-30",
+      "url": "https://genshin-impact.fandom.com/wiki/Frames_of_Fierce_Splendor?oldid=2215820",
+      "evidence_kind": "wiki_revision",
+      "points": [
+        "本周固定修订新增第7—8关：Teplo Oasis场景要求相关世界任务进度及水／草角色待机，Novokitezhgrad场景则结合前置任务、单手剑或长柄角色与元素战技。",
+        "关卡将已有任务门槛、空间探索和角色动作接入拍摄玩法。本条只统计北京时间11月30日新增内容，未把整个旧活动再次视作新发布。"
+      ]
+    },
+    {
+      "title": "《果壳里的提瓦特》：免费开发档案作为长期内容入口",
+      "category": "开发访谈与实践",
+      "source": "Fandom · Genshin Impact Wiki",
+      "published": "2026-12-04",
+      "url": "https://genshin-impact.fandom.com/wiki/Teyvat_in_a_Nutshell?oldid=2217634",
+      "evidence_kind": "wiki_article",
+      "points": [
+        "网页档案收录开发故事与美术资料，12月4日开启旅行者和派蒙章节，符合账号条件的玩家可免费查看，未来章节计划延续免费更新。",
+        "它以角色分章承接世界观和制作幕后兴趣。页面明确开发中素材可能与最终游戏不同，不能把档案概念图解读为未来上线承诺；本条采用区间内固定修订。"
+      ]
+    }
+  ],
+  "restricted_candidates": [
+    {
+      "title": "GameDev Reports Premium（2026.11.30—12.06）",
+      "source": "Substack · GameDev Reports",
+      "published": "2026-12-06",
+      "url": "https://gamedevreports.substack.com/p/gamedev-reports-premium-301126-061226",
+      "status": "已在Edge核实付费预览，仅可读导言；完整分析需要对应出版物付费订阅。"
+    },
+    {
+      "title": "VGIM’s Video Games Year in Review 2026: Part 1",
+      "source": "Substack · Video Games Industry Memo",
+      "published": "2026-12-03",
+      "url": "https://www.videogamesindustrymemo.com/p/vgims-video-games-year-in-review-a32",
+      "status": "页面要求免费订阅或登录后继续，当前取得标题与简介，未取得完整正文；不归类为已确认付费文章。"
+    },
+    {
+      "title": "Petit Planet评测：潜力与体验阻力",
+      "source": "Fandom · 主站导览（原文GameSpot）",
+      "published": "2026-12-04",
+      "date_label": "导览收录日期",
+      "url": "https://www.gamespot.com/reviews/petit-planet-has-a-universe-of-potential-if-it-can-get-out-of-its-own-way/",
+      "status": "Fandom首页可见本期导览和日期，原文请求返回HTTP 403，尚未取得全文。此日期是导览收录日，未确认原文首次发布日期。"
+    },
+    {
+      "title": "25年后回看《Super Smash Bros. Melee》",
+      "source": "Fandom · 主站导览（原文GameSpot）",
+      "published": "2026-12-04",
+      "date_label": "导览收录日期",
+      "url": "https://www.gamespot.com/articles/super-smash-bros-melee-is-still-the-perfect-sequel/",
+      "status": "Fandom首页可见本期导览和日期，原文请求返回HTTP 403，尚未取得全文。此日期是导览收录日，未确认原文首次发布日期。"
+    },
+    {
+      "title": "《Marvel’s Iron Man》预告片：战甲、反派与玩法细节",
+      "source": "Fandom · 主站导览（原文GameSpot）",
+      "published": "2026-12-04",
+      "date_label": "导览收录日期",
+      "url": "https://www.gamespot.com/articles/marvels-iron-man-trailer-breakdown-every-suit-villain-and-gameplay-detail/",
+      "status": "Fandom首页可见本期导览和日期，原文请求返回HTTP 403，尚未取得全文。此日期是导览收录日，未确认原文首次发布日期。"
+    }
+  ]
+}
