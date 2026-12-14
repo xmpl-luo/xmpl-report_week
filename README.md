@@ -16,7 +16,6 @@
 | `code/tests` | 日期、解析、空报告保护和云文档幂等测试 |
 | `code/runtime` | 本地原文快照、审计、缓存与发布状态，Git 忽略 |
 | `report_add/week` | 生成的周报 Markdown |
-| `report_add/week/attachments` | 每周默认交付的两份 Markdown 附件 |
 | `report_add/month`、`report_add/quar`、`report_add/year` | 预留归档目录；需求未指定这些周期的生成频率，未自动注册任务 |
 
 ## 本次历史回补
@@ -41,10 +40,10 @@ python -X utf8 -m unittest discover -s code/tests -v
 
 ### 每周固定交付格式（第50周确认版）
 
-`generate` / `run` 自动同时生成完整归档周报和两份附件：
+`generate` / `run` 将两份附件直接生成到 `report_add/week`，不使用 attachments 子文件夹，也不在该目录生成合并版。完整归档仅保存在 Git 忽略的 `code/runtime/archives`，用于本地内部核对：
 
-- `report_add/week/attachments/YYYY第WW周简报—游戏机制与产品设计.md`：单游戏文章在前、综合文章随后，不显示这两组额外标题；Quisicosas集中在一个系列标题下按原文具体日期排列，每期完整归纳。全部付费与受限链接置于此附件，标题下单列“链接：”。
-- `report_add/week/attachments/YYYY第WW周简报—开发访谈与市场运营.md`：保留“开发访谈与实践”“市场洞察与运营”两个主题。
+- `report_add/week/YYYY第WW周简报—游戏机制与产品设计.md`：单游戏文章在前、综合文章随后，不显示这两组额外标题；Quisicosas集中在一个系列标题下按原文具体日期排列，每期完整归纳。全部付费与受限链接置于此附件，标题下单列“链接：”。
+- `report_add/week/YYYY第WW周简报—开发访谈与市场运营.md`：保留“开发访谈与实践”“市场洞察与运营”两个主题。
 
 按UTC的周一00:00至周日23:59:59筛选，正文不显示UTC标记、筛选边界、跨期说明、作者立场或“不是官方结论”等免责声明；保留预测、估算、未完成交易等必要事实状态。不附产品清单表；两份来源统计均按自身正文计数、数字左对齐，受限链接不计入。`design_kind` 为 `single_game` / `roundup`，控制设计文章排序。
 

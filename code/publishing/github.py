@@ -1,4 +1,4 @@
-"""Export only project artifacts to an isolated clone; no force push or deletion."""
+"""Export project artifacts; file removals must be explicitly requested and checked."""
 import argparse
 import re
 import shutil
@@ -41,8 +41,21 @@ def export_files():
             yield item, relative
 
 
-def publish(push=False, message='Update weekly report project'):
+def checked_removals(paths):
+    result = []
+    for name in paths:
+        path = Path(name)
+        if path.is_absolute() or '..' in path.parts or not path.parts or path.parts[0] != 'report_add':
+            raise ValueError('仅允许明确移除 report_add 内的相对文件路径')
+        if (ROOT/path).exists() or (ROOT/path).is_symlink():
+            raise ValueError('待移除文件在本地仍存在，拒绝删除远程文件')
+        result.append(path.as_posix())
+    return result
+
+
+def publish(push=False, message='Update weekly report project', remove=()):
     files = list(export_files())  # Validate before any network write.
+    removals = checked_removals(remove)
     checkout = RUNTIME/'github_checkout'
     def git(*args, cwd=checkout, check=True):
         result = subprocess.run(['git','-c',f'safe.directory={cwd.as_posix()}',*args],cwd=cwd,capture_output=True,text=True,encoding='utf-8',errors='replace')
@@ -65,6 +78,12 @@ def publish(push=False, message='Update weekly report project'):
         git('symbolic-ref','HEAD','refs/heads/main')
     # Check author configuration before copying files into the clone.
     git('var','GIT_AUTHOR_IDENT')
+    for name in removals:
+        target = checkout/name
+        if target.is_symlink() or (target.exists() and not target.is_file()):
+            raise ValueError('拒绝移除目录或符号链接')
+    for name in removals:
+        git('rm','--ignore-unmatch','--',name)
     # Migrate only the empty placeholder created by the former annual path.
     # Preserve any real files that may have been added remotely.
     obsolete = checkout/'year/.gitkeep'
@@ -92,10 +111,11 @@ def publish(push=False, message='Update weekly report project'):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='将允许的项目文件复制到隔离克隆、提交；--push才推送')
     parser.add_argument('--push',action='store_true')
+    parser.add_argument('--remove',action='append',default=[],help='明确移除已从本地删除的 report_add 文件，可重复指定')
     parser.add_argument('--message',default='Update weekly report project',help='Git commit message')
     args = parser.parse_args()
     try:
-        result = publish(args.push, args.message)
+        result = publish(args.push, args.message, args.remove)
         print(f"提交完成：{result['commit']}；GitHub推送：{result['pushed']}")
     except (ValueError,RuntimeError,OSError) as error:
         print(str(error),file=sys.stderr)

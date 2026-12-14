@@ -124,10 +124,11 @@ def main(argv=None):
     for first, last in windows:
         matching = sorted([e for e in entries if belongs_to_period(e, first, last)], key=lambda e:(e["published"],e["url"]))
         text = render(first, last, matching, coverage, restricted_candidates)
-        path = ROOT / "report_add/week" / (title_for(first, last) + ".md")
+        # A full report is internal only; week contains the two user-facing files.
+        path = RUNTIME / "archives" / (title_for(first, last) + ".md")
         rendered.append((path, text))
         for filename, content in render_attachments(first, last, matching, restricted_candidates).items():
-            rendered.append((ROOT / 'report_add/week/attachments' / filename, content))
+            rendered.append((ROOT / 'report_add/week' / filename, content))
     for path, text in rendered:
         if path.exists() and path.read_text(encoding="utf-8") != text and not args.overwrite:
             raise ValueError(f"已有不同内容的同名简报，拒绝覆盖：{path.name}；确认后使用 --overwrite")

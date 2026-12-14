@@ -17,6 +17,30 @@ from interactions.lark_bot import BriefResponder
 
 
 class AttachmentTests(unittest.TestCase):
+    def test_flat_pair_inventory_and_theme_counts(self):
+        from interactions.keywords import resolve_keyword
+        from publishing.themes import read_weeks
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for suffix in SUFFIXES:
+                name = f'2026第50周简报—{suffix}.md'
+                (root/name).write_bytes((ROOT/'report_add/week'/name).read_bytes())
+            path, message = resolve_keyword('最新简报', root)
+            self.assertIsNone(message)
+            self.assertEqual(len(report_attachments(path)), 2)
+            self.assertIn('2026第50周简报', resolve_keyword('简报列表', root)[1])
+            weeks = read_weeks(root, '2026-50')
+            self.assertEqual(len(weeks), 1)
+            entries = weeks[0]['entries']
+            self.assertEqual(len(entries), 48)
+            self.assertEqual([sum(e['category'] == c for e in entries) for c in
+                              ('游戏机制与产品设计','开发访谈与实践','市场洞察与运营')], [16,9,23])
+            (root/'2026第50周简报.md').write_text('obsolete combined report', encoding='utf8')
+            self.assertEqual(read_weeks(root, '2026-50'), weeks)
+            (root/f'2026第50周简报—{SUFFIXES[1]}.md').unlink()
+            with self.assertRaisesRegex(ValueError, '不完整'):
+                read_weeks(root, '2026-50')
+
     def test_utc_sunday_boundary_and_monday_exclusion(self):
         self.assertEqual(published_day('2026-12-13T23:59:59Z'), '2026-12-13')
         self.assertEqual(published_day('2026-12-14T00:00:00Z'), '2026-12-14')
@@ -59,13 +83,13 @@ class AttachmentTests(unittest.TestCase):
         self.assertLess(max(a.index(e['title']) for e in normal if e['design_kind']=='single_game'),
                         min(a.index(e['title']) for e in normal if e['design_kind']=='roundup'))
         for filename,content in pair.items():
-            actual=ROOT/'report_add/week/attachments'/filename
+            actual=ROOT/'report_add/week'/filename
             self.assertEqual(actual.read_text(encoding='utf8'),content)
 
     def test_bot_pair_complete_and_idempotent(self):
         with tempfile.TemporaryDirectory() as folder:
-            root=Path(folder);path=root/'2026第50周简报.md';path.write_text('# Brief',encoding='utf8')
-            target=root/'attachments';target.mkdir()
+            root=Path(folder);path=root/'2026第50周简报.md'
+            target=root
             files=[target/f'{path.stem}—{s}.md' for s in SUFFIXES]
             files[0].write_text('first',encoding='utf8')
             with self.assertRaises(ValueError):report_attachments(path)
@@ -80,10 +104,10 @@ class AttachmentTests(unittest.TestCase):
     def test_existing_attachment_blocks_all_output_writes(self):
         from cli import main
         with tempfile.TemporaryDirectory() as folder:
-            root=Path(folder);target=root/'report_add/week/attachments';target.mkdir(parents=True)
+            root=Path(folder);target=root/'report_add/week';target.mkdir(parents=True)
             protected=target/f'2026第50周简报—{SUFFIXES[1]}.md'
             protected.write_text('人工修改待审核',encoding='utf8')
-            with patch('cli.ROOT',root), patch('cli.load_env'):
+            with patch('cli.ROOT',root), patch('cli.RUNTIME',root/'runtime'), patch('cli.load_env'):
                 with self.assertRaisesRegex(ValueError,'拒绝覆盖'):
                     main(['generate','--start','20261207','--end','20261213','--curated',
                           str(CODE/'editorial/reviews/20261207-20261213.json'),'--local-only'])
@@ -92,8 +116,8 @@ class AttachmentTests(unittest.TestCase):
 
     def test_uncertain_second_attachment_is_not_resent(self):
         with tempfile.TemporaryDirectory() as folder:
-            root=Path(folder);path=root/'2026第50周简报.md';path.write_text('archive',encoding='utf8')
-            target=root/'attachments';target.mkdir()
+            root=Path(folder);path=root/'2026第50周简报.md'
+            target=root
             for suffix in SUFFIXES:(target/f'{path.stem}—{suffix}.md').write_text(suffix,encoding='utf8')
             sender=Mock();sender.upload.side_effect=['file1','file2'];sender.reply.side_effect=['reply1',RuntimeError('timeout')]
             message=dict(chat_type='p2p',message_type='text',message_id='om_fail',content=json.dumps({'text':'2026第50周简报'}))

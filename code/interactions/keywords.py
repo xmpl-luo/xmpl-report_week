@@ -13,25 +13,36 @@ NAME = re.compile(r"(\d{4})第(\d{1,2})周简报\.md")
 def report_attachments(path):
     """New weeks return the complete pair; legacy weeks retain their original file."""
     from generation.attachments import SUFFIXES
-    paths = [path.parent / 'attachments' / f'{path.stem}—{suffix}.md' for suffix in SUFFIXES]
+    stem = path.stem.split('—', 1)[0]
+    paths = [path.parent / f'{stem}—{suffix}.md' for suffix in SUFFIXES]
     exists = [p.is_file() and not p.is_symlink() for p in paths]
     if any(exists) and not all(exists):
         raise ValueError('本周两个附件不完整，请先重新生成，禁止只回复其中一份')
-    return paths if all(exists) else [path]
+    if all(exists):
+        return paths
+    if not path.is_file():
+        raise ValueError('简报文件不存在')
+    return [path]
 
 
 def inventory(directory=None):
     directory = Path(directory or ROOT / "report_add/week").resolve()
     found = {}
-    for path in directory.glob("*周简报.md"):
-        match = NAME.fullmatch(path.name)
+    from generation.attachments import SUFFIXES
+    for path in sorted(directory.glob("*.md")):
+        stem = path.stem.split('—', 1)
+        if len(stem) == 2 and stem[1] not in SUFFIXES:
+            continue
+        match = NAME.fullmatch(stem[0] + '.md')
         if match and not path.is_symlink() and path.resolve().parent == directory:
             year, week = map(int, match.groups())
             try:
                 date.fromisocalendar(year, week, 1)
             except ValueError:
                 continue
-            found[year, week] = path
+            # Prefer the direct design attachment when both legacy and split files exist.
+            if (year, week) not in found or path.stem.endswith('—' + SUFFIXES[0]):
+                found[year, week] = path
     return found
 
 
@@ -39,7 +50,7 @@ def resolve_keyword(text, directory=None, current_year=None):
     text = re.sub(r"\s+", "", unicodedata.normalize("NFKC", text)).strip()
     reports = inventory(directory)
     if text in ("简报列表", "周报列表"):
-        return None, "已有简报：\n" + "\n".join(p.stem for _, p in sorted(reports.items())) if reports else "暂无简报。"
+        return None, "已有简报：\n" + "\n".join(f'{y}第{w:02d}周简报' for y,w in sorted(reports)) if reports else "暂无简报。"
     if text in ("简报", "周报", "最新简报", "最新周报"):
         if reports:
             return reports[max(reports)], None

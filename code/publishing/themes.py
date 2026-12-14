@@ -6,10 +6,12 @@ import os
 import re
 from contextlib import contextmanager
 from datetime import datetime
+from pathlib import Path
 from urllib.parse import urlencode
 
 from common.settings import CODE, ROOT, RUNTIME, read_json, write_json
 from generation.summarizer import CATEGORIES
+from generation.attachments import SUFFIXES
 
 
 def digest(value):
@@ -17,40 +19,60 @@ def digest(value):
 
 
 def read_weeks(directory, first_week):
-    weeks = []
-    for path in directory.glob('*周简报.md'):
-        match = re.fullmatch(r'(\d{4})第(\d{1,2})周简报', path.stem)
-        if not match:
+    directory = Path(directory)
+    groups = {}
+    for path in directory.glob('*.md'):
+        match = re.fullmatch(r'(\d{4})第(\d{1,2})周简报(?:—(.+))?', path.stem)
+        if not match or (match[3] and match[3] not in SUFFIXES):
             continue
         week = f'{match[1]}-{int(match[2]):02d}'
-        if week < first_week:
-            continue
-        text = path.read_text(encoding='utf-8-sig')
-        period = re.search(r'^统计区间：\s*(\d{8}-\d{8})\s*$', text, re.M)
-        if not period:
-            raise ValueError(f'缺少统计区间：{path.name}')
-        start, end = [datetime.strptime(p, '%Y%m%d').date() for p in period[1].split('-')]
-        if start > end or end.isocalendar()[:2] != (int(match[1]), int(match[2])):
-            raise ValueError(f'周次与统计区间不一致：{path.name}')
-        entries, category = [], None
-        for line in text.splitlines():
-            if line.startswith('## '):
-                category = line[3:].strip()
-            elif line.startswith('### '):
-                if category not in CATEGORIES:
-                    raise ValueError(f'未知主题：{path.name}')
-                entries.append(dict(category=category, title=re.sub(r'^\d+、', '', line[4:]).strip()))
-            elif line.startswith('来源：') and entries:
-                entries[-1]['source'] = line.strip()
-            elif line.startswith('https://') and entries:
-                if 'url' in entries[-1]:
-                    raise ValueError(f'条目含多个主链接：{path.name}')
-                entries[-1]['url'] = line.strip()
-        if not entries or any(not e.get('url') or not e.get('source') for e in entries):
-            raise ValueError(f'简报条目缺少标题、来源或链接：{path.name}')
+        if week >= first_week:
+            groups.setdefault(week, {})[match[3] or 'legacy'] = path
+    weeks = []
+    for week, files in sorted(groups.items()):
+        split = any(s in files for s in SUFFIXES)
+        if split and not all(s in files for s in SUFFIXES):
+            raise ValueError(f'两个附件不完整：{week}')
+        selected = [files[s] for s in SUFFIXES] if split else [files['legacy']]
+        entries, week_period = [], None
+        for path in selected:
+            text = path.read_text(encoding='utf-8-sig')
+            period = re.search(r'^统计区间：\s*(\d{8}-\d{8})\s*$', text, re.M)
+            if not period:
+                raise ValueError(f'缺少统计区间：{path.name}')
+            start, end = [datetime.strptime(p, '%Y%m%d').date() for p in period[1].split('-')]
+            if start > end or f'{end.isocalendar()[0]}-{end.isocalendar()[1]:02d}' != week:
+                raise ValueError(f'周次与统计区间不一致：{path.name}')
+            if week_period is not None and week_period != period[1]:
+                raise ValueError(f'两个附件统计区间不一致：{week}')
+            week_period = period[1]
+            category = CATEGORIES[0] if path.stem.endswith('—' + SUFFIXES[0]) else None
+            current = None
+            for line in text.splitlines():
+                if line.startswith('## '):
+                    header = line[3:].strip()
+                    if header == 'Quisicosas系列' and category == CATEGORIES[0]:
+                        continue
+                    category = header if header not in ('来源统计', '付费与访问受限链接') else None
+                    current = None
+                elif re.match(r'^#{3,4} \d+、', line):
+                    if category not in CATEGORIES:
+                        raise ValueError(f'未知主题：{path.name}')
+                    current = dict(category=category, title=re.sub(r'^#{3,4} \d+、', '', line).strip())
+                    entries.append(current)
+                elif line.startswith('来源：') and current:
+                    current['source'] = line.strip()
+                elif line.startswith('https://') and current:
+                    if 'url' in current:
+                        raise ValueError(f'条目含多个主链接：{path.name}')
+                    current['url'] = line.strip()
+            if any(not e.get('url') or not e.get('source') for e in entries):
+                raise ValueError(f'简报条目缺少标题、来源或链接：{path.name}')
+        if not entries:
+            raise ValueError(f'没有正文条目：{week}')
         if len({e['url'] for e in entries}) != len(entries):
-            raise ValueError(f'简报中有重复链接：{path.name}')
-        weeks.append(dict(week=week, period=period[1], entries=entries))
+            raise ValueError(f'简报中有重复链接：{week}')
+        weeks.append(dict(week=week, period=week_period, entries=entries))
     if not weeks:
         raise ValueError('没有可汇总的周简报')
     return sorted(weeks, key=lambda w: w['week'])
