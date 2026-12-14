@@ -7,10 +7,11 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from collection.collector import collect
-from common.periods import parse_date, periods, previous_week, title_for
+from common.periods import parse_date, periods, previous_week, title_for, belongs_to_period
 from common.settings import ROOT, RUNTIME, load_env, read_json, write_json
 from generation.render import render
 from generation.summarizer import summarize, validate_detail, summary_cache_key
+from generation.attachments import render_attachments
 
 
 def main(argv=None):
@@ -27,6 +28,7 @@ def main(argv=None):
     parser.add_argument("--dry-run", action="store_true", help="仅预览机器人消息，不联网发送")
     parser.add_argument("--keyword", help="单聊机器人离线测试关键词，与 --dry-run 一起使用")
     parser.add_argument("--local-only", action="store_true", help="生成周报和主题HTML，跳过云端主题同步")
+    parser.add_argument("--overwrite", action="store_true", help="明确允许替换同周旧稿及两个附件；默认拒绝覆盖不同内容")
     args = parser.parse_args(argv)
     if args.dry_run and args.action not in ("push-bot", "serve-bot", "sync-themes"):
         parser.error("--dry-run 仅适用于 push-bot、serve-bot 或 sync-themes")
@@ -39,9 +41,11 @@ def main(argv=None):
         return
     if args.action == "serve-bot":
         if args.dry_run:
-            from interactions.keywords import resolve_keyword
+            from interactions.keywords import resolve_keyword, report_attachments
             path, message = resolve_keyword(args.keyword or "最新简报")
-            print(json.dumps({"attachment": str(path) if path else None, "reply": message}, ensure_ascii=False, indent=2))
+            print(json.dumps({"attachment": str(path) if path else None,
+                              "attachments": [str(p) for p in report_attachments(path)] if path else [],
+                              "reply": message}, ensure_ascii=False, indent=2))
         else:
             from interactions.lark_bot import run
             run()
@@ -76,7 +80,7 @@ def main(argv=None):
     bundle_path = RUNTIME / "collection" / f"{start:%Y%m%d}-{end:%Y%m%d}.json"
     if args.action in ("collect", "run"):
         articles, audit = collect(start, end, selected=selected, max_pages=args.max_pages, refresh=args.refresh)
-        write_json(bundle_path, {"start":str(start), "end":str(end), "articles":articles, "audit":audit})
+        write_json(bundle_path, {"start":str(start), "end":str(end), "timezone":"UTC", "articles":articles, "audit":audit})
         print(f"采集完成：{len(articles)}篇；审计记录：{bundle_path}")
     if args.action == "collect":
         return
@@ -91,6 +95,8 @@ def main(argv=None):
         bundle = read_json(bundle_path)
         if not bundle:
             raise ValueError("尚未采集，请先 collect 或使用 --curated")
+        if bundle.get("timezone") != "UTC":
+            raise ValueError("采集包未标记UTC，请重新 collect，避免复用旧北京时间筛选结果")
         entries = []
         summary_cache = RUNTIME / "summaries"
         for article in bundle["articles"]:
@@ -108,8 +114,7 @@ def main(argv=None):
         validate_detail(entry)
         if urlsplit(entry.get("url", "")).scheme != "https" or not entry.get("source"):
             raise ValueError("摘要缺少HTTPS原文链接或来源")
-        day = parse_date(entry["published"])
-        if not start <= day <= end:
+        if not any(belongs_to_period(entry, first, last) for first, last in windows):
             raise ValueError("人工摘要中存在区间外的发布日期")
         if entry["url"] in seen:
             raise ValueError("摘要存在重复链接")
@@ -117,12 +122,15 @@ def main(argv=None):
     # Render every period before writing any output: do not quietly publish empty weeks.
     rendered = []
     for first, last in windows:
-        matching = sorted([e for e in entries if first <= parse_date(e["published"]) <= last], key=lambda e:(e["published"],e["url"]))
+        matching = sorted([e for e in entries if belongs_to_period(e, first, last)], key=lambda e:(e["published"],e["url"]))
         text = render(first, last, matching, coverage, restricted_candidates)
         path = ROOT / "report_add/week" / (title_for(first, last) + ".md")
-        if path.exists() and path.read_text(encoding="utf-8") != text:
-            raise ValueError(f"已有不同内容的同名简报，拒绝覆盖：{path.name}")
         rendered.append((path, text))
+        for filename, content in render_attachments(first, last, matching, restricted_candidates).items():
+            rendered.append((ROOT / 'report_add/week/attachments' / filename, content))
+    for path, text in rendered:
+        if path.exists() and path.read_text(encoding="utf-8") != text and not args.overwrite:
+            raise ValueError(f"已有不同内容的同名简报，拒绝覆盖：{path.name}；确认后使用 --overwrite")
     for path, text in rendered:
         path.parent.mkdir(parents=True, exist_ok=True)
         temporary = path.with_suffix(".md.tmp")

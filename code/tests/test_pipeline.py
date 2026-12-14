@@ -34,7 +34,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_rss_and_timezone(self):
         items = feed_entries('<rss><channel><item><title>One</title><link>https://example.com/a</link><pubDate>Sat, 05 Sep 2026 22:00:00 GMT</pubDate><description>&lt;p&gt;Body&lt;/p&gt;</description></item></channel></rss>','https://example.com')
-        self.assertEqual(items[0]['published'],'2026-09-06')
+        self.assertEqual(items[0]['published'],'2026-09-05')
         self.assertEqual(items[0]['text'],'Body')
         self.assertIsNone(published_day('not a date'))
 
@@ -95,12 +95,17 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(report.read_text(encoding='utf-8').split('\n## 来源统计\n')[0].rstrip(),
                              generated.split('\n## 来源统计\n')[0].rstrip())
         # Network snapshots are intentionally excluded from Git. If present,
-        # verify summaries against the actually fetched publication metadata.
+        # verify the frozen historical briefs in their original Shanghai convention.
+        # New collection/generation uses UTC; historical dates are not retroactively rewritten.
+        from common.periods import SHANGHAI
+        def historical_article(data):
+            with patch('collection.parsers.UTC', SHANGHAI):
+                return Page(data['body'],data['url']).article()
         evidence = {}
         for path in (RUNTIME/'http').glob('*.json'):
             data = read_json(path)
             if not any(x in data['url'] for x in ('feed','sitemap','format=')):
-                evidence[data['url']] = Page(data['body'],data['url']).article()
+                evidence[data['url']] = historical_article(data)
         for path in (RUNTIME/'evidence').glob('*.json'):
             data = read_json(path)
             if data.get('article'):

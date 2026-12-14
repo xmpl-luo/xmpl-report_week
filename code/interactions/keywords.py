@@ -10,6 +10,16 @@ HELP = "发送“最新简报”获取最新附件，或发送“2026第43周简
 NAME = re.compile(r"(\d{4})第(\d{1,2})周简报\.md")
 
 
+def report_attachments(path):
+    """New weeks return the complete pair; legacy weeks retain their original file."""
+    from generation.attachments import SUFFIXES
+    paths = [path.parent / 'attachments' / f'{path.stem}—{suffix}.md' for suffix in SUFFIXES]
+    exists = [p.is_file() and not p.is_symlink() for p in paths]
+    if any(exists) and not all(exists):
+        raise ValueError('本周两个附件不完整，请先重新生成，禁止只回复其中一份')
+    return paths if all(exists) else [path]
+
+
 def inventory(directory=None):
     directory = Path(directory or ROOT / "report_add/week").resolve()
     found = {}

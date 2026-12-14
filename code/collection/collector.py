@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
 from common.http import request
-from common.periods import SHANGHAI
+from common.periods import UTC
 from common.settings import CODE, RUNTIME, read_json, write_json
 from .parsers import Page, feed_entries, normalize_url, sitemap_links, sitemap_items
 
@@ -66,7 +66,7 @@ def collect(start, end, *, selected=None, max_pages=180, refresh=False):
                 listing = json.loads(fetch(source["page"] + "?format=json"))
                 for post in listing.get("items", []):
                     stamp = post.get("publishOn", post.get("addedOn"))
-                    day = datetime.fromtimestamp(stamp / 1000, timezone.utc).astimezone(SHANGHAI).date().isoformat() if stamp else None
+                    day = datetime.fromtimestamp(stamp / 1000, UTC).date().isoformat() if stamp else None
                     link = "https://www.deconstructoroffun.com" + post.get("fullUrl", "")
                     if day and allowed(link):
                         candidates[normalize_url(link)] = {"url":link, "published":day, "title":post.get("title", ""), "text":"\n".join(Page(post.get("body", "")).parts)}

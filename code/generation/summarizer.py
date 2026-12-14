@@ -55,13 +55,14 @@ def summarize(article):
         "relevant":{"type":"boolean"}, "title":{"type":"string"},
         "category":{"type":"string", "enum":CATEGORIES},
         "points":{"type":"array", "items":{"type":"string"}, "minItems":1, "maxItems":12},
+        "design_kind":{"type":"string", "enum":["single_game","roundup"]},
         "detail_exception":{"type":"string"}},
-        "required":["relevant","title","category","points","detail_exception"], "additionalProperties":False}
+        "required":["relevant","title","category","points","detail_exception","design_kind"], "additionalProperties":False}
     result = api(os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/") + "/responses",
                  method="POST", headers={"Authorization": "Bearer " + key}, data={
                      "model": model, "store": False,
                      "instructions": SUMMARY_INSTRUCTIONS,
-                     "input": json.dumps({k: article.get(k) for k in ("title","text","scope")}, ensure_ascii=False)[:45000],
+                     "input": json.dumps({k: article.get(k) for k in ("title","text","scope")}, ensure_ascii=False),
                      "text":{"format":{"type":"json_schema", "name":"weekly_item", "strict":True, "schema":schema}}})
     if result.get("status") != "completed":
         raise ValueError("模型响应未完成")

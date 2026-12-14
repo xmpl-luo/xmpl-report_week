@@ -8,7 +8,7 @@ import threading
 import uuid
 
 from common.settings import RUNTIME, read_json, write_json
-from interactions.keywords import resolve_keyword
+from interactions.keywords import resolve_keyword, report_attachments
 
 
 class BriefResponder:
@@ -44,6 +44,28 @@ class BriefResponder:
         request_uuid = str(uuid.uuid5(uuid.NAMESPACE_URL, "xmpl-brief:" + message_id))
         if state.get("pending"):
             raise RuntimeError("上次回复结果不确定，请核对机器人会话后处理 keyword_bot 状态")
+        paths = report_attachments(path) if path else []
+        if len(paths) > 1:
+            # Checkpoint each response. Completed first files are not resent after restart.
+            replies = state.setdefault('attachments', {})
+            for index, attachment in enumerate(paths):
+                item = replies.setdefault(attachment.name, {})
+                if item.get('complete'):
+                    continue
+                if 'file_key' not in item:
+                    item['file_key'] = self.sender.upload(attachment)
+                    write_json(state_path, state)
+                state['pending'] = True
+                write_json(state_path, state)
+                response = self.sender.reply(message_id, 'file', {'file_key': item['file_key']},
+                                             str(uuid.uuid5(uuid.NAMESPACE_URL, 'xmpl-brief:' + message_id + ':' + str(index))))
+                item.update(complete=True, response_id=response)
+                state['pending'] = False
+                write_json(state_path, state)
+            state['complete'] = True
+            write_json(state_path, state)
+            print('已回复两份简报附件', flush=True)
+            return
         if "content" not in state:
             if path:
                 state["content"] = {"file_key": self.sender.upload(path)}

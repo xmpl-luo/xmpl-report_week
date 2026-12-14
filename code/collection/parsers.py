@@ -7,7 +7,7 @@ from html import unescape
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from xml.etree import ElementTree as ET
 
-from common.periods import SHANGHAI
+from common.periods import UTC
 
 
 def normalize_url(url):
@@ -25,7 +25,7 @@ def published_day(value):
             dt = parsedate_to_datetime(str(value))
         except (ValueError, TypeError):
             return None
-    return (dt.astimezone(SHANGHAI) if dt.tzinfo else dt).date().isoformat()
+    return (dt.astimezone(UTC) if dt.tzinfo else dt).date().isoformat()
 
 
 class Page(HTMLParser):
